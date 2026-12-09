@@ -36,7 +36,7 @@ java MJ.Compiler tests/sample.mj      (از مرحله‌ی ۴ به بعد)
 java MJ.Run tests/sample.obj
 ```
 
-نیازمندی: JDK 21 (Temurin).
+نیازمندی: JDK 21.
 
 ## مستندات
 
