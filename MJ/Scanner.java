@@ -3,6 +3,7 @@
    Step A: character reading with line/column tracking,
            whitespace skipping, end of file, single-character tokens.
    Step B: names, keywords and numbers.
+   Step C: character constants, two-character operators, comments.
 ----------------------------------------------------------------------*/
 
 package MJ;
@@ -80,6 +81,12 @@ public class Scanner {
 		errors++;
 	}
 
+	// Sets kind and text of token t.
+	private static void set(Token t, int kind, String val) {
+		t.kind = kind;
+		t.val  = val;
+	}
+
 	// ident = letter {letter | digit | '_'}.  Also recognizes keywords.
 	private static void readName(Token t) {
 		StringBuilder sb = new StringBuilder();
@@ -109,6 +116,46 @@ public class Scanner {
 		}
 	}
 
+	// charCon = "'" char "'".  char is any character except '\'' ;
+	// the escapes \r, \n and \t are also allowed.
+	private static void readCharCon(Token t) {
+		t.kind = Token.charCon;
+		StringBuilder sb = new StringBuilder();
+		sb.append(ch);                        // opening quote
+		nextCh();
+		if (ch == '\'') {                     // empty constant: ''
+			error(t, "empty character constant");
+		} else if (ch == eol || ch == eofCh) {
+			error(t, "unterminated character constant");
+			t.val = sb.toString();
+			return;
+		} else if (ch == '\\') {              // escape sequence
+			sb.append(ch);
+			nextCh();
+			switch (ch) {
+				case 'n': t.numVal = '\n'; break;
+				case 'r': t.numVal = '\r'; break;
+				case 't': t.numVal = '\t'; break;
+				default:  error(t, "illegal escape sequence");
+			}
+			if (ch != eol && ch != eofCh) {
+				sb.append(ch);
+				nextCh();
+			}
+		} else {                              // ordinary character
+			t.numVal = ch;
+			sb.append(ch);
+			nextCh();
+		}
+		if (ch == '\'') {                     // closing quote
+			sb.append(ch);
+			nextCh();
+		} else {
+			error(t, "missing ' at end of character constant");
+		}
+		t.val = sb.toString();
+	}
+
 	// Returns the next token from the input.
 	public static Token next() {
 		while (ch <= ' ') nextCh();          // skip blanks, tabs, line ends
@@ -119,24 +166,79 @@ public class Scanner {
 			readName(t);
 		} else if (isDigit(ch)) {
 			readNumber(t);
+		} else if (ch == '\'') {
+			readCharCon(t);
 		} else {
-			char first = ch;                  // the character this token starts with
 			switch (ch) {
-				case ';': t.kind = Token.semicolon; nextCh(); break;
-				case ',': t.kind = Token.comma;     nextCh(); break;
-				case '.': t.kind = Token.period;    nextCh(); break;
-				case '(': t.kind = Token.lpar;      nextCh(); break;
-				case ')': t.kind = Token.rpar;      nextCh(); break;
-				case '[': t.kind = Token.lbrack;    nextCh(); break;
-				case ']': t.kind = Token.rbrack;    nextCh(); break;
-				case '{': t.kind = Token.lbrace;    nextCh(); break;
-				case '}': t.kind = Token.rbrace;    nextCh(); break;
-				case '*': t.kind = Token.times;     nextCh(); break;
-				case '%': t.kind = Token.rem;       nextCh(); break;
-				case eofCh: t.kind = Token.eof;     break;      // do not read past the end
-				default:  t.kind = Token.none;      nextCh(); break;  // illegal character
+				// --- single-character tokens
+				case ';': nextCh(); set(t, Token.semicolon, ";"); break;
+				case ',': nextCh(); set(t, Token.comma,     ","); break;
+				case '.': nextCh(); set(t, Token.period,    "."); break;
+				case '(': nextCh(); set(t, Token.lpar,      "("); break;
+				case ')': nextCh(); set(t, Token.rpar,      ")"); break;
+				case '[': nextCh(); set(t, Token.lbrack,    "["); break;
+				case ']': nextCh(); set(t, Token.rbrack,    "]"); break;
+				case '{': nextCh(); set(t, Token.lbrace,    "{"); break;
+				case '}': nextCh(); set(t, Token.rbrace,    "}"); break;
+				case '*': nextCh(); set(t, Token.times,     "*"); break;
+				case '%': nextCh(); set(t, Token.rem,       "%"); break;
+
+				// --- tokens with one or two characters: look at the next character
+				case '+':
+					nextCh();
+					if (ch == '+') { nextCh(); set(t, Token.pplus, "++"); }
+					else           { set(t, Token.plus, "+"); }
+					break;
+				case '-':
+					nextCh();
+					if (ch == '-') { nextCh(); set(t, Token.mminus, "--"); }
+					else           { set(t, Token.minus, "-"); }
+					break;
+				case '=':
+					nextCh();
+					if (ch == '=') { nextCh(); set(t, Token.eql, "=="); }
+					else           { set(t, Token.assign, "="); }
+					break;
+				case '<':
+					nextCh();
+					if (ch == '=') { nextCh(); set(t, Token.leq, "<="); }
+					else           { set(t, Token.lss, "<"); }
+					break;
+				case '>':
+					nextCh();
+					if (ch == '=') { nextCh(); set(t, Token.geq, ">="); }
+					else           { set(t, Token.gtr, ">"); }
+					break;
+				case '!':
+					nextCh();
+					if (ch == '=') { nextCh(); set(t, Token.neq, "!="); }
+					else           { set(t, Token.none, "!"); }   // a lone '!' is illegal
+					break;
+				case '&':
+					nextCh();
+					if (ch == '&') { nextCh(); set(t, Token.and, "&&"); }
+					else           { set(t, Token.none, "&"); }   // a lone '&' is illegal
+					break;
+				case '|':
+					nextCh();
+					if (ch == '|') { nextCh(); set(t, Token.or, "||"); }
+					else           { set(t, Token.none, "|"); }   // a lone '|' is illegal
+					break;
+
+				// --- '/' is a division or the start of a comment
+				case '/':
+					nextCh();
+					if (ch == '/') {                       // comment: skip to end of line
+						while (ch != eol && ch != eofCh) nextCh();
+						return next();                     // the real token comes after it
+					}
+					set(t, Token.slash, "/");
+					break;
+
+				// --- end of file and illegal characters
+				case eofCh: t.kind = Token.eof; break;     // do not read past the end
+				default:    set(t, Token.none, String.valueOf(ch)); nextCh(); break;
 			}
-			if (t.kind != Token.eof) t.val = String.valueOf(first);
 		}
 		return t;
 	}
