@@ -1,0 +1,6 @@
+if (count >= 10) total++; // done
+x = y - 1; a--; b == c; d != e; f <= g; h < i; j > k;
+p && q || r; s / t; u = v;
+'a' '\n' '\t' '\r' ' '
+'' 'ab 'x
+! & | // comment at the very end

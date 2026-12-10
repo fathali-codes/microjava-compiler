@@ -1,0 +1,68 @@
+1:1  if_  "if"
+1:4  lpar  "("
+1:5  ident  "count"
+1:11  geq  ">="
+1:14  number  "10"  numVal=10
+1:16  rpar  ")"
+1:18  ident  "total"
+1:23  pplus  "++"
+1:25  semicolon  ";"
+2:1  ident  "x"
+2:3  assign  "="
+2:5  ident  "y"
+2:7  minus  "-"
+2:9  number  "1"  numVal=1
+2:10  semicolon  ";"
+2:12  ident  "a"
+2:13  mminus  "--"
+2:15  semicolon  ";"
+2:17  ident  "b"
+2:19  eql  "=="
+2:22  ident  "c"
+2:23  semicolon  ";"
+2:25  ident  "d"
+2:27  neq  "!="
+2:30  ident  "e"
+2:31  semicolon  ";"
+2:33  ident  "f"
+2:35  leq  "<="
+2:38  ident  "g"
+2:39  semicolon  ";"
+2:41  ident  "h"
+2:43  lss  "<"
+2:45  ident  "i"
+2:46  semicolon  ";"
+2:48  ident  "j"
+2:50  gtr  ">"
+2:52  ident  "k"
+2:53  semicolon  ";"
+3:1  ident  "p"
+3:3  and  "&&"
+3:6  ident  "q"
+3:8  or  "||"
+3:11  ident  "r"
+3:12  semicolon  ";"
+3:14  ident  "s"
+3:16  slash  "/"
+3:18  ident  "t"
+3:19  semicolon  ";"
+3:21  ident  "u"
+3:23  assign  "="
+3:25  ident  "v"
+3:26  semicolon  ";"
+4:1  charCon  "'a'"  numVal=97
+4:5  charCon  "'\n'"  numVal=10
+4:10  charCon  "'\t'"  numVal=9
+4:15  charCon  "'\r'"  numVal=13
+4:20  charCon  "' '"  numVal=32
+-- line 5, col 1: empty character constant
+5:1  charCon  "''"  numVal=0
+-- line 5, col 4: missing ' at end of character constant
+5:4  charCon  "'a"  numVal=97
+5:6  ident  "b"
+-- line 5, col 8: missing ' at end of character constant
+5:8  charCon  "'x"  numVal=120
+6:1  none  "!"
+6:3  none  "&"
+6:5  none  "|"
+7:1  eof

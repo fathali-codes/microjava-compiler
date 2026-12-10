@@ -1,0 +1,13 @@
+1:1  semicolon  ";"
+1:3  comma  ","
+1:5  period  "."
+2:1  lpar  "("
+2:3  rpar  ")"
+2:5  lbrack  "["
+2:7  rbrack  "]"
+3:3  lbrace  "{"
+3:5  rbrace  "}"
+3:7  times  "*"
+3:9  rem  "%"
+4:1  none  "#"
+5:1  eof
