@@ -1,0 +1,26 @@
+1:1  program_  "program"
+1:9  ident  "P_1"
+1:13  while_  "while"
+1:19  ident  "whiles"
+1:26  ident  "if_x"
+1:31  ident  "x2y"
+2:1  number  "007"  numVal=7
+2:5  number  "12"  numVal=12
+2:8  ident  "abc_"
+2:13  lpar  "("
+2:14  number  "10"  numVal=10
+2:16  rpar  ")"
+3:1  print_  "print"
+3:7  read_  "read"
+3:12  return_  "return"
+3:19  break_  "break"
+3:25  void_  "void"
+3:30  final_  "final"
+3:36  new_  "new"
+3:40  class_  "class"
+3:46  else_  "else"
+3:51  if_  "if"
+-- line 4, col 1: number too large
+4:1  number  "99999999999"  numVal=0
+4:13  none  "#"
+5:1  eof
