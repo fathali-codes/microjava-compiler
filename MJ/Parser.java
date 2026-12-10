@@ -45,7 +45,7 @@ public class Parser {
 
 	// Prints an error message at the position of the lookahead token and counts it.
 	public static void error(String msg) {
-		System.out.println("-- line " + la.line + ", col " + la.col + ": " + msg);
+		System.out.println(la == null ? "-- " + msg : "-- line " + la.line + ", col " + la.col + ": " + msg);
 		errors++;
 	}
 
