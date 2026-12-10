@@ -2,6 +2,8 @@
    ================
    Recursive descent parser: one method per grammar rule.
    Step A: infrastructure, declarations, method headers, blocks.
+   Step B: expressions, designators and simple statements.
+   Step C: if / while statements and conditions.
 ----------------------------------------------------------------------*/
 
 package MJ;
@@ -51,6 +53,12 @@ public class Parser {
 	private static void syntaxError(String msg) {
 		error(msg);
 		throw new Abort();
+	}
+
+	// True if a token of kind s can start an expression (the FIRST set of Expr).
+	private static boolean startsExpr(int s) {
+		return s == Token.minus || s == Token.ident || s == Token.number
+		    || s == Token.charCon || s == Token.new_ || s == Token.lpar;
 	}
 
 	// ---------- grammar rules ----------
@@ -143,12 +151,195 @@ public class Parser {
 		check(Token.rbrace);
 	}
 
-	// Statement (so far only ";" and nested blocks; the rest comes in the next steps).
+	// Statement = Designator ("=" Expr | ActPars | "++" | "--") ";"
+	//           | "if" "(" Condition ")" Statement ["else" Statement]
+	//           | "while" "(" Condition ")" Statement
+	//           | "break" ";"
+	//           | "return" [Expr] ";"
+	//           | "read" "(" Designator ")" ";"
+	//           | "print" "(" Expr ["," number] ")" ";"
+	//           | Block
+	//           | ";".
 	private static void statement() {
 		switch (sym) {
-			case Token.semicolon: scan();  break;
+			case Token.ident:
+				designator();
+				switch (sym) {
+					case Token.assign: scan(); expr();   break;
+					case Token.lpar:   actPars();        break;
+					case Token.pplus:  scan();           break;
+					case Token.mminus: scan();           break;
+					default: syntaxError("'=', '(', '++' or '--' expected");
+				}
+				check(Token.semicolon);
+				break;
+			case Token.if_:
+				scan();
+				check(Token.lpar);
+				condition();
+				check(Token.rpar);
+				statement();
+				if (sym == Token.else_) {          // "else" belongs to the nearest "if"
+					scan();
+					statement();
+				}
+				break;
+			case Token.while_:
+				scan();
+				check(Token.lpar);
+				condition();
+				check(Token.rpar);
+				statement();
+				break;
+			case Token.break_:
+				scan();
+				check(Token.semicolon);
+				break;
+			case Token.return_:
+				scan();
+				if (startsExpr(sym)) expr();
+				check(Token.semicolon);
+				break;
+			case Token.read_:
+				scan();
+				check(Token.lpar);
+				designator();
+				check(Token.rpar);
+				check(Token.semicolon);
+				break;
+			case Token.print_:
+				scan();
+				check(Token.lpar);
+				expr();
+				if (sym == Token.comma) {
+					scan();
+					check(Token.number);
+				}
+				check(Token.rpar);
+				check(Token.semicolon);
+				break;
 			case Token.lbrace:    block(); break;
+			case Token.semicolon: scan();  break;
 			default: syntaxError("invalid start of statement");
+		}
+	}
+
+	// Condition = CondTerm {"||" CondTerm}.
+	private static void condition() {
+		condTerm();
+		while (sym == Token.or) {
+			scan();
+			condTerm();
+		}
+	}
+
+	// CondTerm = CondFactor {"&&" CondFactor}.
+	private static void condTerm() {
+		condFactor();
+		while (sym == Token.and) {
+			scan();
+			condFactor();
+		}
+	}
+
+	// CondFactor = Expr RelOp Expr.
+	private static void condFactor() {
+		expr();
+		relop();
+		expr();
+	}
+
+	// RelOp = "==" | "!=" | ">" | ">=" | "<" | "<=".
+	private static void relop() {
+		switch (sym) {
+			case Token.eql:
+			case Token.neq:
+			case Token.gtr:
+			case Token.geq:
+			case Token.lss:
+			case Token.leq:
+				scan();
+				break;
+			default:
+				syntaxError("relational operator expected");
+		}
+	}
+
+	// ActPars = "(" [Expr {"," Expr}] ")".
+	private static void actPars() {
+		check(Token.lpar);
+		if (startsExpr(sym)) {
+			expr();
+			while (sym == Token.comma) {
+				scan();
+				expr();
+			}
+		}
+		check(Token.rpar);
+	}
+
+	// Expr = ["-"] Term {AddOp Term}.     AddOp = "+" | "-".
+	private static void expr() {
+		if (sym == Token.minus) scan();
+		term();
+		while (sym == Token.plus || sym == Token.minus) {
+			scan();
+			term();
+		}
+	}
+
+	// Term = Factor {MulOp Factor}.       MulOp = "*" | "/" | "%".
+	private static void term() {
+		factor();
+		while (sym == Token.times || sym == Token.slash || sym == Token.rem) {
+			scan();
+			factor();
+		}
+	}
+
+	// Factor = Designator [ActPars] | number | charCon
+	//        | "new" ident ["[" Expr "]"] | "(" Expr ")".
+	private static void factor() {
+		switch (sym) {
+			case Token.ident:
+				designator();
+				if (sym == Token.lpar) actPars();
+				break;
+			case Token.number:
+			case Token.charCon:
+				scan();
+				break;
+			case Token.new_:
+				scan();
+				check(Token.ident);
+				if (sym == Token.lbrack) {
+					scan();
+					expr();
+					check(Token.rbrack);
+				}
+				break;
+			case Token.lpar:
+				scan();
+				expr();
+				check(Token.rpar);
+				break;
+			default:
+				syntaxError("invalid start of expression");
+		}
+	}
+
+	// Designator = ident {"." ident | "[" Expr "]"}.
+	private static void designator() {
+		check(Token.ident);
+		while (sym == Token.period || sym == Token.lbrack) {
+			if (sym == Token.period) {
+				scan();
+				check(Token.ident);
+			} else {
+				scan();
+				expr();
+				check(Token.rbrack);
+			}
 		}
 	}
 

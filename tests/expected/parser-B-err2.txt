@@ -1,0 +1,2 @@
+-- line 3, col 32: invalid start of expression
+1 error(s)

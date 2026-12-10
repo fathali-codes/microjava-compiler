@@ -8,8 +8,9 @@ mkdir -p tests/expected
 
 pass=0
 fail=0
-for f in tests/parser-*.mj; do
+for f in tests/parser-*.mj tests/sample.mj; do
 	name=$(basename "$f" .mj)
+	[ "$name" = sample ] && name=parser-sample    # keep apart from the scanner's sample.txt
 	actual=$(java MJ.TestParser "$f" | tr -d '\r')
 	if [ "$1" = "--update" ]; then
 		printf '%s\n' "$actual" > "tests/expected/$name.txt"

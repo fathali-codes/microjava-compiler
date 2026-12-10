@@ -1,0 +1,4 @@
+program T
+{
+  void main() int x; { print(1, x); }
+}
