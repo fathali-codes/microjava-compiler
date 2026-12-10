@@ -1,0 +1,11 @@
+program Test
+  final int max = 100;
+  final char nl = '\n';
+  int a, b;
+  int[] arr;
+  class Point { int x, y; }
+  Point p;
+{
+  void main() int i; Point q; { ; }
+  int sum(int x, int[] v, Point p) { { ; } ; }
+}

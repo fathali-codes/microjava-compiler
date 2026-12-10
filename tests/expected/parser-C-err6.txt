@@ -1,0 +1,2 @@
+-- line 3, col 38: invalid start of statement
+1 error(s)

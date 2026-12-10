@@ -1,0 +1,4 @@
+program T
+{
+  void main() { f(1 2); }
+}

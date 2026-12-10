@@ -1,0 +1,2 @@
+-- line 3, col 26: '=', '(', '++' or '--' expected
+1 error(s)

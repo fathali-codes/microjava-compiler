@@ -1,0 +1,20 @@
+program C
+  int g;
+{
+  int f(int x) { return x; }
+  void main() int i, n;
+  {
+    i = 0;
+    n = 10;
+    while (i < n) {
+      if (i % 2 == 0 && i != 4 || i == 7) print(i);
+      else if (i > 5) i++;
+      else { read(g); }
+      if (i >= 8) break;
+      i++;
+    }
+    if (g <= 0) if (n > 1) g = 1; else g = 2;
+    while (i != 0) i--;
+    if (-g + 1 < f(2) * 3) ;
+  }
+}

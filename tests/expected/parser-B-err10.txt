@@ -1,0 +1,2 @@
+-- line 3, col 21: ')' expected
+1 error(s)

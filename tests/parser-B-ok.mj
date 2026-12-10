@@ -1,0 +1,24 @@
+program B
+  int g;
+  int[] arr;
+  class P { int x; int[] v; }
+{
+  int f(int a, int b) int r; P p;
+  {
+    p = new P;
+    p.v = new int[10];
+    p.v[a + 1] = -b * (a - 2) / 3 % 4;
+    r = f(a, b);
+    r++;
+    arr[0]--;
+    g = 'x' + 1;
+    print(r);
+    print(r, 5);
+    read(p.x);
+    f(1, 2);
+    nothing();
+    return;
+  }
+  int g2() { return 1 + g; }
+  void m() { break; }
+}

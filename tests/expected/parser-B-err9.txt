@@ -1,0 +1,2 @@
+-- line 3, col 32: identifier expected
+1 error(s)
