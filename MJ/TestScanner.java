@@ -21,6 +21,7 @@ public class TestScanner {
 			t = Scanner.next();
 			System.out.print(t.line + ":" + t.col + "  " + names[t.kind]);
 			if (t.val != null) System.out.print("  \"" + t.val + "\"");
+			if (t.kind == Token.number || t.kind == Token.charCon) System.out.print("  numVal=" + t.numVal);
 			System.out.println();
 		} while (t.kind != Token.eof);
 	}
