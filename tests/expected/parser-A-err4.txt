@@ -1,0 +1,2 @@
+-- line 2, col 17: number or character constant expected
+1 error(s)
