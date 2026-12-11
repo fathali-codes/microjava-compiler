@@ -1,0 +1,16 @@
+-- line 2, col 3: Foo not found
+Scope level -1 (0 vars)
+  Type int : int
+  Type char : char
+  Con null : null = 0
+  Meth chr : char nPars=1
+      Var i : int adr=0 level=0
+  Meth ord : int nPars=1
+      Var ch : char adr=0 level=0
+  Meth len : int nPars=1
+      Var a : none[] adr=0 level=0
+  Prog T : none
+Scope level 0 (1 vars)
+  Var x : none adr=0 level=0
+  Meth main : none nPars=0
+1 error(s)

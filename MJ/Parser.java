@@ -4,6 +4,7 @@
    Step A: infrastructure, declarations, method headers, blocks.
    Step B: expressions, designators and simple statements.
    Step C: if / while statements and conditions.
+   Step D: declarations are entered into the symbol table (Tab).
 ----------------------------------------------------------------------*/
 
 package MJ;
@@ -49,6 +50,18 @@ public class Parser {
 		errors++;
 	}
 
+	// Prints a semantic error at the position of the last recognized token
+	// (usually the name that has just been read) and counts it. Parsing goes on.
+	public static void semError(String msg) {
+		System.out.println(t == null ? "-- " + msg : "-- line " + t.line + ", col " + t.col + ": " + msg);
+		errors++;
+	}
+
+	// Reports a too-large number of declared variables once.
+	private static void checkVarLimit(int max, String what) {
+		if (Tab.curScope.nVars == max + 1) semError("too many " + what);
+	}
+
 	// Reports a syntax error and stops parsing.
 	private static void syntaxError(String msg) {
 		error(msg);
@@ -67,10 +80,12 @@ public class Parser {
 	private static void program() {
 		check(Token.program_);
 		check(Token.ident);
+		Obj prog = Tab.insert(Obj.Prog, t.val, Tab.noType);
+		Tab.openScope();                                   // global scope
 		while (sym != Token.lbrace && sym != Token.eof) {
 			switch (sym) {
 				case Token.final_: constDecl(); break;
-				case Token.ident:  varDecl();   break;
+				case Token.ident:  varDecl(32768, "global variables"); break;
 				case Token.class_: classDecl(); break;
 				default: syntaxError("declaration or '{' expected");
 			}
@@ -78,26 +93,55 @@ public class Parser {
 		check(Token.lbrace);
 		while (sym == Token.ident || sym == Token.void_) methodDecl();
 		check(Token.rbrace);
+		prog.locals = Tab.curScope.locals;                 // the global scope stays open
+	}
+
+	// The program must contain "void main()" without parameters.
+	private static void checkMain() {
+		Obj main = null;
+		for (Obj p = Tab.curScope.locals; p != null; p = p.next)
+			if (p.name.equals("main")) main = p;
+		if (main == null || main.kind != Obj.Meth) {
+			error("method main not found");
+		} else {
+			if (main.type != Tab.noType) error("method main must be declared as void");
+			if (main.nPars != 0)         error("method main must not have parameters");
+		}
 	}
 
 	// ConstDecl = "final" Type ident "=" (number | charCon) ";".
 	private static void constDecl() {
 		check(Token.final_);
-		type();
+		Struct type = type();
 		check(Token.ident);
+		Obj con = Tab.insert(Obj.Con, t.val, type);
 		check(Token.assign);
-		if (sym == Token.number || sym == Token.charCon) scan();
-		else syntaxError("number or character constant expected");
+		if (sym == Token.number) {
+			scan();
+			if (type != Tab.intType && type != Tab.noType) semError("int constant needs type int");
+			con.val = t.numVal;
+		} else if (sym == Token.charCon) {
+			scan();
+			if (type != Tab.charType && type != Tab.noType) semError("char constant needs type char");
+			con.val = t.numVal;
+		} else {
+			syntaxError("number or character constant expected");
+		}
 		check(Token.semicolon);
 	}
 
 	// VarDecl = Type ident {"," ident} ";".
-	private static void varDecl() {
-		type();
+	// max is the largest allowed number of variables in the current scope.
+	private static void varDecl(int max, String what) {
+		Struct type = type();
 		check(Token.ident);
+		Tab.insert(Obj.Var, t.val, type);
+		checkVarLimit(max, what);
 		while (sym == Token.comma) {
 			scan();
 			check(Token.ident);
+			Tab.insert(Obj.Var, t.val, type);
+			checkVarLimit(max, what);
 		}
 		check(Token.semicolon);
 	}
@@ -106,42 +150,70 @@ public class Parser {
 	private static void classDecl() {
 		check(Token.class_);
 		check(Token.ident);
+		Struct type = new Struct(Struct.Class);
+		Tab.insert(Obj.Type, t.val, type);                 // before the body: fields may use this class
 		check(Token.lbrace);
-		while (sym == Token.ident) varDecl();
+		Tab.openScope();                                   // a scope for the fields
+		while (sym == Token.ident) varDecl(32768, "fields");
+		type.fields  = Tab.curScope.locals;
+		type.nFields = Tab.curScope.nVars;
+		Tab.closeScope();
 		check(Token.rbrace);
 	}
 
 	// MethodDecl = (Type | "void") ident "(" [FormPars] ")" {VarDecl} Block.
 	private static void methodDecl() {
-		if (sym == Token.ident) type();
-		else if (sym == Token.void_) scan();
-		else syntaxError("type or 'void' expected");
+		Struct type = Tab.noType;                          // noType means "void"
+		if (sym == Token.ident) {
+			type = type();
+			if (type != Tab.intType && type != Tab.charType && type != Tab.noType)
+				semError("method type must be int or char");
+		} else if (sym == Token.void_) {
+			scan();
+		} else {
+			syntaxError("type or 'void' expected");
+		}
 		check(Token.ident);
+		Obj meth = Tab.insert(Obj.Meth, t.val, type);
+		Tab.openScope();                                   // parameters and local variables
 		check(Token.lpar);
 		if (sym == Token.ident) formPars();
+		meth.nPars = Tab.curScope.nVars;
 		check(Token.rpar);
-		while (sym == Token.ident) varDecl();
+		while (sym == Token.ident) varDecl(128, "local variables");
+		meth.locals = Tab.curScope.locals;
 		block();
+		Tab.closeScope();
 	}
 
 	// FormPars = Type ident {"," Type ident}.
 	private static void formPars() {
-		type();
+		Struct type = type();
 		check(Token.ident);
+		Tab.insert(Obj.Var, t.val, type);
+		checkVarLimit(128, "local variables");
 		while (sym == Token.comma) {
 			scan();
-			type();
+			type = type();
 			check(Token.ident);
+			Tab.insert(Obj.Var, t.val, type);
+			checkVarLimit(128, "local variables");
 		}
 	}
 
-	// Type = ident ["[" "]"].
-	private static void type() {
+	// Type = ident ["[" "]"].   Returns the type that is denoted.
+	private static Struct type() {
 		check(Token.ident);
+		Obj obj = Tab.find(t.val);
+		Struct type = Tab.noType;
+		if (obj.kind == Obj.Type) type = obj.type;
+		else if (obj != Tab.noObj) semError("type expected");
 		if (sym == Token.lbrack) {
 			scan();
 			check(Token.rbrack);
+			type = new Struct(Struct.Arr, type);
 		}
+		return type;
 	}
 
 	// Block = "{" {Statement} "}".
@@ -350,10 +422,12 @@ public class Parser {
 		errors = 0;
 		t  = null;
 		la = null;
+		Tab.init();                      // universe scope with the predeclared names
 		scan();                          // load the first lookahead token
 		try {
 			program();
 			check(Token.eof);
+			checkMain();
 		} catch (Abort e) {
 			// error already reported
 		}

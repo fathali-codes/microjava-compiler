@@ -1,0 +1,36 @@
+Scope level -1 (0 vars)
+  Type int : int
+  Type char : char
+  Con null : null = 0
+  Meth chr : char nPars=1
+      Var i : int adr=0 level=0
+  Meth ord : int nPars=1
+      Var ch : char adr=0 level=0
+  Meth len : int nPars=1
+      Var a : none[] adr=0 level=0
+  Prog Shapes : none
+Scope level 0 (3 vars)
+  Con max : int = 100
+  Con nl : char = 10
+  Type Point : class(2)
+      Var x : int adr=0 level=1
+      Var y : int adr=1 level=1
+  Type Line : class(3)
+      Var a : class(2) adr=0 level=1
+      Var b : class(2) adr=1 level=1
+      Var marks : int[] adr=2 level=1
+  Type Node : class(2)
+      Var next : class(2) adr=0 level=1
+      Var val : int adr=1 level=1
+  Var origin : class(2) adr=0 level=0
+  Var lines : class(3)[] adr=1 level=0
+  Var count : int adr=2 level=0
+  Meth dist : int nPars=2
+      Var p : class(2) adr=0 level=1
+      Var q : class(2) adr=1 level=1
+      Var dx : int adr=2 level=1
+      Var dy : int adr=3 level=1
+  Meth main : none nPars=0
+      Var i : int adr=0 level=1
+      Var c : char adr=1 level=1
+OK: no errors

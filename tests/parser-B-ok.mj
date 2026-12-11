@@ -20,5 +20,5 @@ program B
     return;
   }
   int g2() { return 1 + g; }
-  void m() { break; }
+  void main() { break; }
 }

@@ -1,0 +1,6 @@
+program T
+  int a;
+  char a;
+{
+  void main() { }
+}

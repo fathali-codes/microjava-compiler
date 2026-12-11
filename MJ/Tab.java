@@ -74,7 +74,7 @@ public class Tab {
 		}
 		Obj last = null;
 		for (Obj p = curScope.locals; p != null; p = p.next) {
-			if (p.name.equals(name)) Parser.error(name + " declared twice");
+			if (p.name.equals(name)) Parser.semError(name + " declared twice");
 			last = p;
 		}
 		if (last == null) curScope.locals = obj;   // keep declaration order
@@ -87,7 +87,7 @@ public class Tab {
 		for (Scope s = curScope; s != null; s = s.outer)
 			for (Obj p = s.locals; p != null; p = p.next)
 				if (p.name.equals(name)) return p;
-		Parser.error(name + " not found");
+		Parser.semError(name + " not found");
 		return noObj;
 	}
 
@@ -95,7 +95,7 @@ public class Tab {
 	public static Obj findField(String name, Struct type) {
 		for (Obj p = type.fields; p != null; p = p.next)
 			if (p.name.equals(name)) return p;
-		Parser.error(name + " is not a field");
+		Parser.semError(name + " is not a field");
 		return noObj;
 	}
 
