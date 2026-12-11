@@ -1,0 +1,35 @@
+program T
+  class P { int x; }
+  int g;
+  int[] arr;
+  P p;
+  char c;
+{
+  void m() { }
+  int f(int a) { return a; }
+  void main()
+  {
+    g = c + 1;
+    g = -c;
+    g = 1 * p;
+    g = (arr);
+    p = new g;
+    p = new int;
+    arr = new int[c];
+    arr = new P[3];
+    g = m();
+    g = f;
+    g = f(1, 2);
+    g = f('a');
+    g = f();
+    g = ord(1);
+    c = chr('a');
+    g = len(g);
+    g = len(arr, arr);
+    g = len(arr);
+    g(1);
+    f(1);
+    m(1);
+    g = g(2);
+  }
+}

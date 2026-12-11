@@ -1,0 +1,7 @@
+program T
+  class Point { int x; }
+{
+  Point f() { }
+  int[] g() { }
+  void main() { }
+}

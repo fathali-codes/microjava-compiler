@@ -1,0 +1,6 @@
+program T
+  final int c = 'x';
+  final char d = 5;
+{
+  void main() { }
+}

@@ -1,0 +1,48 @@
+Scope level -1 (0 vars)
+  Type int : int
+  Type char : char
+  Con null : null = 0
+  Meth chr : char nPars=1
+      Var i : int adr=0 level=0
+  Meth ord : int nPars=1
+      Var ch : char adr=0 level=0
+  Meth len : int nPars=1
+      Var a : none[] adr=0 level=0
+  Prog P : none
+Scope level 0 (1 vars)
+  Con size : int = 10
+  Type Table : class(2)
+      Var pos : int[] adr=0 level=1
+      Var neg : int[] adr=1 level=1
+  Var val : class(2) adr=0 level=0
+  Meth main : none nPars=0
+      Var x : int adr=0 level=1
+      Var i : int adr=1 level=1
+Scope level 1 (2 vars)
+  Var x : int adr=0 level=1
+  Var i : int adr=1 level=1
+== lookups from the global scope
+find(size)     -> kind 0 (Con=0)
+find(int)      -> kind 2 (Type=2, from the universe)
+find(len)      -> kind 3 (Meth=3)
+findField(pos) -> adr 0
+findField(neg) -> adr 1
+== errors
+-- val declared twice
+-- nothing not found
+-- zzz is not a field
+errors counted: 3
+== type rules
+int[] equals int[]            true
+int[] equals char[]           false
+int equals int                true
+int equals char               false
+Table equals other class      false
+null assignable to Table      true
+null assignable to int        false
+Table assignable to null      false
+null compatible with int[]    true
+int[] compatible with null    true
+int compatible with null      false
+int[] assignable to param a   true
+int assignable to param a     false

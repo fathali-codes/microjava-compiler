@@ -1,0 +1,22 @@
+-- line 2, col 3: Foo not found
+-- line 4, col 7: a declared twice
+-- line 6, col 9: Bar not found
+-- line 8, col 1: method main not found
+Scope level -1 (0 vars)
+  Type int : int
+  Type char : char
+  Con null : null = 0
+  Meth chr : char nPars=1
+      Var i : int adr=0 level=0
+  Meth ord : int nPars=1
+      Var ch : char adr=0 level=0
+  Meth len : int nPars=1
+      Var a : none[] adr=0 level=0
+  Prog T : none
+Scope level 0 (3 vars)
+  Var x : none adr=0 level=0
+  Var a : int adr=1 level=0
+  Var a : int adr=2 level=0
+  Meth f : int nPars=1
+      Var p : none adr=0 level=1
+4 error(s)

@@ -1,0 +1,25 @@
+program T
+  class P { int x; }
+  int g;
+  int[] arr;
+  P p;
+  char c;
+  final int k = 5;
+{
+  void m() { }
+  void main()
+  {
+    undefined = 1;
+    g.x = 1;
+    p.zzz = 1;
+    g[1] = 1;
+    arr[c] = 1;
+    arr[p] = 1;
+    k = 3;
+    m = 1;
+    P = 1;
+    T = 1;
+    k++;
+    g = k;
+  }
+}

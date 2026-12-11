@@ -1,0 +1,7 @@
+program T
+  Foo x;
+  int a;
+  int a;
+{
+  int f(Bar p) { }
+}

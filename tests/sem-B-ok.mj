@@ -1,0 +1,13 @@
+program Shapes
+  final int max = 100;
+  final char nl = '\n';
+  class Point { int x, y; }
+  class Line { Point a, b; int[] marks; }
+  class Node { Node next; int val; }
+  Point origin;
+  Line[] lines;
+  int count;
+{
+  int dist(Point p, Point q) int dx, dy; { return 0; }
+  void main() int i; char c; { }
+}

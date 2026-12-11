@@ -4,6 +4,8 @@
    Step A: infrastructure, declarations, method headers, blocks.
    Step B: expressions, designators and simple statements.
    Step C: if / while statements and conditions.
+   Step D: declarations are entered into the symbol table (Tab).
+   Step E: names are resolved and types are checked in statements and expressions.
 ----------------------------------------------------------------------*/
 
 package MJ;
@@ -14,6 +16,9 @@ public class Parser {
 	private static Token t;            // last recognized token
 	private static Token la;           // lookahead token (not yet recognized)
 	private static int   sym;          // kind of the lookahead token
+
+	private static Obj curMeth;        // method whose body is being parsed
+	private static int loopDepth;      // number of enclosing while loops
 
 	// Texts used in error messages, indexed by token kind.
 	private static final String[] tokenText = {
@@ -45,8 +50,20 @@ public class Parser {
 
 	// Prints an error message at the position of the lookahead token and counts it.
 	public static void error(String msg) {
-		System.out.println("-- line " + la.line + ", col " + la.col + ": " + msg);
+		System.out.println(la == null ? "-- " + msg : "-- line " + la.line + ", col " + la.col + ": " + msg);
 		errors++;
+	}
+
+	// Prints a semantic error at the position of the last recognized token
+	// (usually the name that has just been read) and counts it. Parsing goes on.
+	public static void semError(String msg) {
+		System.out.println(t == null ? "-- " + msg : "-- line " + t.line + ", col " + t.col + ": " + msg);
+		errors++;
+	}
+
+	// Reports a too-large number of declared variables once.
+	private static void checkVarLimit(int max, String what) {
+		if (Tab.curScope.nVars == max + 1) semError("too many " + what);
 	}
 
 	// Reports a syntax error and stops parsing.
@@ -61,16 +78,48 @@ public class Parser {
 		    || s == Token.charCon || s == Token.new_ || s == Token.lpar;
 	}
 
+	// True if the operand denotes something that can be assigned to.
+	private static boolean isVar(Operand x) {
+		return x.kind == Operand.Local || x.kind == Operand.Static
+		    || x.kind == Operand.Fld   || x.kind == Operand.Elem;
+	}
+
+	// Type checks. noType is the type of erroneous operands; it matches everything,
+	// so that one mistake does not cause a chain of follow-up errors.
+	private static boolean isInt(Struct s) {
+		return s == Tab.intType || s == Tab.noType;
+	}
+
+	private static boolean isIntOrChar(Struct s) {
+		return s == Tab.intType || s == Tab.charType || s == Tab.noType;
+	}
+
+	// True for an operand that is the result of an earlier error (its type is unknown).
+	// A void method also has type noType, but its kind is Meth.
+	private static boolean erroneous(Operand x) {
+		return x.type == Tab.noType && x.kind != Operand.Meth;
+	}
+
+	private static boolean assignable(Struct src, Struct dst) {
+		return src == Tab.noType || dst == Tab.noType || src.assignableTo(dst);
+	}
+
+	private static boolean compatible(Struct a, Struct b) {
+		return a == Tab.noType || b == Tab.noType || a.compatibleWith(b);
+	}
+
 	// ---------- grammar rules ----------
 
 	// Program = "program" ident {ConstDecl | VarDecl | ClassDecl} "{" {MethodDecl} "}".
 	private static void program() {
 		check(Token.program_);
 		check(Token.ident);
+		Obj prog = Tab.insert(Obj.Prog, t.val, Tab.noType);
+		Tab.openScope();                                   // global scope
 		while (sym != Token.lbrace && sym != Token.eof) {
 			switch (sym) {
 				case Token.final_: constDecl(); break;
-				case Token.ident:  varDecl();   break;
+				case Token.ident:  varDecl(32768, "global variables"); break;
 				case Token.class_: classDecl(); break;
 				default: syntaxError("declaration or '{' expected");
 			}
@@ -78,26 +127,55 @@ public class Parser {
 		check(Token.lbrace);
 		while (sym == Token.ident || sym == Token.void_) methodDecl();
 		check(Token.rbrace);
+		prog.locals = Tab.curScope.locals;                 // the global scope stays open
+	}
+
+	// The program must contain "void main()" without parameters.
+	private static void checkMain() {
+		Obj main = null;
+		for (Obj p = Tab.curScope.locals; p != null; p = p.next)
+			if (p.name.equals("main")) main = p;
+		if (main == null || main.kind != Obj.Meth) {
+			error("method main not found");
+		} else {
+			if (main.type != Tab.noType) error("method main must be declared as void");
+			if (main.nPars != 0)         error("method main must not have parameters");
+		}
 	}
 
 	// ConstDecl = "final" Type ident "=" (number | charCon) ";".
 	private static void constDecl() {
 		check(Token.final_);
-		type();
+		Struct type = type();
 		check(Token.ident);
+		Obj con = Tab.insert(Obj.Con, t.val, type);
 		check(Token.assign);
-		if (sym == Token.number || sym == Token.charCon) scan();
-		else syntaxError("number or character constant expected");
+		if (sym == Token.number) {
+			scan();
+			if (type != Tab.intType && type != Tab.noType) semError("int constant needs type int");
+			con.val = t.numVal;
+		} else if (sym == Token.charCon) {
+			scan();
+			if (type != Tab.charType && type != Tab.noType) semError("char constant needs type char");
+			con.val = t.numVal;
+		} else {
+			syntaxError("number or character constant expected");
+		}
 		check(Token.semicolon);
 	}
 
 	// VarDecl = Type ident {"," ident} ";".
-	private static void varDecl() {
-		type();
+	// max is the largest allowed number of variables in the current scope.
+	private static void varDecl(int max, String what) {
+		Struct type = type();
 		check(Token.ident);
+		Tab.insert(Obj.Var, t.val, type);
+		checkVarLimit(max, what);
 		while (sym == Token.comma) {
 			scan();
 			check(Token.ident);
+			Tab.insert(Obj.Var, t.val, type);
+			checkVarLimit(max, what);
 		}
 		check(Token.semicolon);
 	}
@@ -106,42 +184,72 @@ public class Parser {
 	private static void classDecl() {
 		check(Token.class_);
 		check(Token.ident);
+		Struct type = new Struct(Struct.Class);
+		Tab.insert(Obj.Type, t.val, type);                 // before the body: fields may use this class
 		check(Token.lbrace);
-		while (sym == Token.ident) varDecl();
+		Tab.openScope();                                   // a scope for the fields
+		while (sym == Token.ident) varDecl(32768, "fields");
+		type.fields  = Tab.curScope.locals;
+		type.nFields = Tab.curScope.nVars;
+		Tab.closeScope();
 		check(Token.rbrace);
 	}
 
 	// MethodDecl = (Type | "void") ident "(" [FormPars] ")" {VarDecl} Block.
 	private static void methodDecl() {
-		if (sym == Token.ident) type();
-		else if (sym == Token.void_) scan();
-		else syntaxError("type or 'void' expected");
+		Struct type = Tab.noType;                          // noType means "void"
+		if (sym == Token.ident) {
+			type = type();
+			if (type != Tab.intType && type != Tab.charType && type != Tab.noType)
+				semError("method type must be int or char");
+		} else if (sym == Token.void_) {
+			scan();
+		} else {
+			syntaxError("type or 'void' expected");
+		}
 		check(Token.ident);
+		Obj meth = Tab.insert(Obj.Meth, t.val, type);
+		Tab.openScope();                                   // parameters and local variables
 		check(Token.lpar);
 		if (sym == Token.ident) formPars();
+		meth.nPars = Tab.curScope.nVars;
 		check(Token.rpar);
-		while (sym == Token.ident) varDecl();
+		while (sym == Token.ident) varDecl(128, "local variables");
+		meth.locals = Tab.curScope.locals;
+		curMeth = meth;
 		block();
+		curMeth = null;
+		Tab.closeScope();
 	}
 
 	// FormPars = Type ident {"," Type ident}.
 	private static void formPars() {
-		type();
+		Struct type = type();
 		check(Token.ident);
+		Tab.insert(Obj.Var, t.val, type);
+		checkVarLimit(128, "local variables");
 		while (sym == Token.comma) {
 			scan();
-			type();
+			type = type();
 			check(Token.ident);
+			Tab.insert(Obj.Var, t.val, type);
+			checkVarLimit(128, "local variables");
 		}
 	}
 
-	// Type = ident ["[" "]"].
-	private static void type() {
+	// Type = ident ["[" "]"].   Returns the type that is denoted.
+	private static Struct type() {
 		check(Token.ident);
+		Obj obj = Tab.find(t.val);
+		Struct type = Tab.noType;
+		if (obj.kind == Obj.Type) type = obj.type;
+		else if (obj != Tab.noObj) semError("type expected");
 		if (sym == Token.lbrack) {
 			scan();
 			check(Token.rbrack);
+			type = new Struct(Struct.Arr, type);
 		}
+		return type;
 	}
 
 	// Block = "{" {Statement} "}".
@@ -161,14 +269,28 @@ public class Parser {
 	//           | Block
 	//           | ";".
 	private static void statement() {
+		Operand x, y;
 		switch (sym) {
 			case Token.ident:
-				designator();
+				x = designator();
 				switch (sym) {
-					case Token.assign: scan(); expr();   break;
-					case Token.lpar:   actPars();        break;
-					case Token.pplus:  scan();           break;
-					case Token.mminus: scan();           break;
+					case Token.assign:
+						if (!isVar(x) && !erroneous(x)) semError("variable, field or array element expected");
+						scan();
+						y = expr();
+						if (isVar(x) && !assignable(y.type, x.type))
+							semError("incompatible types in assignment");
+						break;
+					case Token.lpar:
+						if (x.kind != Operand.Meth && !erroneous(x)) semError("method expected");
+						actPars(x);
+						break;
+					case Token.pplus:
+					case Token.mminus:
+						if (!isVar(x)) { if (!erroneous(x)) semError("variable, field or array element expected"); }
+						else if (!isInt(x.type)) semError("operand of '++' and '--' must be of type int");
+						scan();
+						break;
 					default: syntaxError("'=', '(', '++' or '--' expected");
 				}
 				check(Token.semicolon);
@@ -189,28 +311,40 @@ public class Parser {
 				check(Token.lpar);
 				condition();
 				check(Token.rpar);
+				loopDepth++;
 				statement();
+				loopDepth--;
 				break;
 			case Token.break_:
 				scan();
+				if (loopDepth == 0) semError("break outside of a loop");
 				check(Token.semicolon);
 				break;
 			case Token.return_:
 				scan();
-				if (startsExpr(sym)) expr();
+				if (startsExpr(sym)) {
+					x = expr();
+					if (curMeth.type == Tab.noType) semError("a void method must not return a value");
+					else if (!assignable(x.type, curMeth.type)) semError("return value does not match the method type");
+				} else if (curMeth.type != Tab.noType) {
+					semError("return value expected");
+				}
 				check(Token.semicolon);
 				break;
 			case Token.read_:
 				scan();
 				check(Token.lpar);
-				designator();
+				x = designator();
+				if (!isVar(x)) { if (!erroneous(x)) semError("variable, field or array element expected"); }
+				else if (!isIntOrChar(x.type)) semError("read needs a variable of type int or char");
 				check(Token.rpar);
 				check(Token.semicolon);
 				break;
 			case Token.print_:
 				scan();
 				check(Token.lpar);
-				expr();
+				x = expr();
+				if (!isIntOrChar(x.type)) semError("print needs an expression of type int or char");
 				if (sym == Token.comma) {
 					scan();
 					check(Token.number);
@@ -244,13 +378,18 @@ public class Parser {
 
 	// CondFactor = Expr RelOp Expr.
 	private static void condFactor() {
-		expr();
-		relop();
-		expr();
+		Operand x = expr();
+		int op = relop();
+		Operand y = expr();
+		if (!compatible(x.type, y.type))
+			semError("incompatible types in comparison");
+		else if ((x.type.isRefType() || y.type.isRefType()) && op != Token.eql && op != Token.neq)
+			semError("classes and arrays can only be compared with == and !=");
 	}
 
-	// RelOp = "==" | "!=" | ">" | ">=" | "<" | "<=".
-	private static void relop() {
+	// RelOp = "==" | "!=" | ">" | ">=" | "<" | "<=".   Returns the operator.
+	private static int relop() {
+		int op = sym;
 		switch (sym) {
 			case Token.eql:
 			case Token.neq:
@@ -263,97 +402,180 @@ public class Parser {
 			default:
 				syntaxError("relational operator expected");
 		}
+		return op;
 	}
 
-	// ActPars = "(" [Expr {"," Expr}] ")".
-	private static void actPars() {
+	// ActPars = "(" [Expr {"," Expr}] ")".   m is the method operand being called.
+	private static void actPars(Operand m) {
 		check(Token.lpar);
+		boolean known = (m.kind == Operand.Meth);
+		Obj formal = known ? m.obj.locals : null;      // the parameters come first in locals
+		int n = 0;
 		if (startsExpr(sym)) {
-			expr();
-			while (sym == Token.comma) {
-				scan();
-				expr();
-			}
+			do {
+				if (n > 0) scan();                     // the ","
+				Operand ap = expr();
+				n++;
+				if (known && n <= m.obj.nPars) {
+					if (!assignable(ap.type, formal.type)) semError("incompatible parameter type");
+					formal = formal.next;
+				}
+			} while (sym == Token.comma);
 		}
 		check(Token.rpar);
+		if (known && n != m.obj.nPars)
+			semError("wrong number of parameters: " + m.obj.nPars + " expected, " + n + " given");
 	}
 
 	// Expr = ["-"] Term {AddOp Term}.     AddOp = "+" | "-".
-	private static void expr() {
-		if (sym == Token.minus) scan();
-		term();
+	private static Operand expr() {
+		boolean neg = false;
+		if (sym == Token.minus) {
+			scan();
+			neg = true;
+		}
+		Operand x = term();
+		if (neg) {
+			if (!isInt(x.type)) semError("operand of unary '-' must be of type int");
+			x = new Operand(Operand.Stack, 0, Tab.intType);
+		}
 		while (sym == Token.plus || sym == Token.minus) {
 			scan();
-			term();
+			Operand y = term();
+			if (!isInt(x.type) || !isInt(y.type)) semError("operands of '+' and '-' must be of type int");
+			x = new Operand(Operand.Stack, 0, Tab.intType);
 		}
+		return x;
 	}
 
 	// Term = Factor {MulOp Factor}.       MulOp = "*" | "/" | "%".
-	private static void term() {
-		factor();
+	private static Operand term() {
+		Operand x = factor();
 		while (sym == Token.times || sym == Token.slash || sym == Token.rem) {
 			scan();
-			factor();
+			Operand y = factor();
+			if (!isInt(x.type) || !isInt(y.type)) semError("operands of '*', '/' and '%' must be of type int");
+			x = new Operand(Operand.Stack, 0, Tab.intType);
 		}
+		return x;
 	}
 
 	// Factor = Designator [ActPars] | number | charCon
 	//        | "new" ident ["[" Expr "]"] | "(" Expr ")".
-	private static void factor() {
+	private static Operand factor() {
+		Operand x;
 		switch (sym) {
 			case Token.ident:
-				designator();
-				if (sym == Token.lpar) actPars();
+				x = designator();
+				if (sym == Token.lpar) {
+					if (x.kind != Operand.Meth) {
+						if (!erroneous(x)) semError("method expected");
+						actPars(x);
+						x = new Operand(Operand.Stack, 0, Tab.noType);
+					} else {
+						actPars(x);
+						if (x.type == Tab.noType) semError("a void method has no value");
+						x = new Operand(Operand.Stack, 0, x.type);
+					}
+				} else if (x.kind == Operand.Meth) {
+					semError("method call expected");
+					x = new Operand(Operand.Stack, 0, Tab.noType);
+				}
 				break;
 			case Token.number:
+				scan();
+				x = new Operand(t.numVal);
+				break;
 			case Token.charCon:
 				scan();
+				x = new Operand(Operand.Con, t.numVal, Tab.charType);
 				break;
 			case Token.new_:
 				scan();
 				check(Token.ident);
+				Obj obj = Tab.find(t.val);
+				Struct type = Tab.noType;
+				if (obj.kind == Obj.Type) type = obj.type;
+				else if (obj != Tab.noObj) semError("type expected");
 				if (sym == Token.lbrack) {
 					scan();
-					expr();
+					Operand size = expr();
 					check(Token.rbrack);
+					if (!isInt(size.type)) semError("array size must be of type int");
+					x = new Operand(Operand.Stack, 0, new Struct(Struct.Arr, type));
+				} else {
+					if (type != Tab.noType && type.kind != Struct.Class) {
+						semError("class type expected");
+						type = Tab.noType;                 // avoid follow-up errors
+					}
+					x = new Operand(Operand.Stack, 0, type);
 				}
 				break;
 			case Token.lpar:
 				scan();
-				expr();
+				x = expr();
 				check(Token.rpar);
 				break;
 			default:
 				syntaxError("invalid start of expression");
+				x = null;                          // never reached
 		}
+		return x;
 	}
 
 	// Designator = ident {"." ident | "[" Expr "]"}.
-	private static void designator() {
+	private static Operand designator() {
 		check(Token.ident);
+		Obj obj = Tab.find(t.val);
+		Operand x;
+		if (obj.kind == Obj.Con || obj.kind == Obj.Var || obj.kind == Obj.Meth) {
+			x = new Operand(obj);
+		} else {
+			semError("variable, constant or method expected");
+			x = new Operand(Operand.Stack, 0, Tab.noType);
+		}
 		while (sym == Token.period || sym == Token.lbrack) {
 			if (sym == Token.period) {
 				scan();
 				check(Token.ident);
+				if (x.type.kind == Struct.Class) {
+					Obj fld = Tab.findField(t.val, x.type);
+					x = new Operand(Operand.Fld, fld.adr, fld.type);
+				} else {
+					if (x.type != Tab.noType) semError("class expected before '.'");
+					x = new Operand(Operand.Fld, 0, Tab.noType);
+				}
 			} else {
 				scan();
-				expr();
+				Operand index = expr();
 				check(Token.rbrack);
+				if (!isInt(index.type)) semError("array index must be of type int");
+				if (x.type.kind == Struct.Arr) {
+					x = new Operand(Operand.Elem, 0, x.type.elemType);
+				} else {
+					if (x.type != Tab.noType) semError("array expected before '['");
+					x = new Operand(Operand.Elem, 0, Tab.noType);
+				}
 			}
 		}
+		return x;
 	}
 
 	// ---------- entry point ----------
 
 	// Parses the whole program. Stops at the first syntax error.
 	public static void parse() {
-		errors = 0;
-		t  = null;
-		la = null;
+		errors    = 0;
+		t         = null;
+		la        = null;
+		curMeth   = null;
+		loopDepth = 0;
+		Tab.init();                      // universe scope with the predeclared names
 		scan();                          // load the first lookahead token
 		try {
 			program();
 			check(Token.eof);
+			checkMain();
 		} catch (Abort e) {
 			// error already reported
 		}
