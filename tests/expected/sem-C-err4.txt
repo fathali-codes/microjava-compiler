@@ -1,0 +1,12 @@
+-- line 8, col 21: a void method must not return a value
+-- line 9, col 13: return value expected
+-- line 10, col 20: return value does not match the method type
+-- line 14, col 14: incompatible types in comparison
+-- line 15, col 15: classes and arrays can only be compared with == and !=
+-- line 16, col 13: classes and arrays can only be compared with == and !=
+-- line 17, col 16: incompatible types in comparison
+-- line 18, col 14: incompatible types in comparison
+-- line 22, col 5: break outside of a loop
+-- line 23, col 16: break outside of a loop
+-- line 24, col 5: later not found
+11 error(s)

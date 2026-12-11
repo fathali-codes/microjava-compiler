@@ -1,0 +1,28 @@
+program T
+  class P { int x; }
+  int g;
+  int[] arr;
+  P p;
+  char c;
+{
+  void main()
+  {
+    g = 'a';
+    c = 1;
+    arr = g;
+    p = arr;
+    arr = null;
+    p = null;
+    g = null;
+    g = p;
+    g++;
+    c++;
+    arr++;
+    read(arr);
+    read(p);
+    print(arr);
+    print(p);
+    print(c);
+    print(g, 3);
+  }
+}

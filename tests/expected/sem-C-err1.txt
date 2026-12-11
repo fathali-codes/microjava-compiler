@@ -1,0 +1,12 @@
+-- line 12, col 5: undefined not found
+-- line 13, col 7: class expected before '.'
+-- line 14, col 7: zzz is not a field
+-- line 15, col 8: array expected before '['
+-- line 16, col 10: array index must be of type int
+-- line 17, col 10: array index must be of type int
+-- line 18, col 5: variable, field or array element expected
+-- line 19, col 5: variable, field or array element expected
+-- line 20, col 5: variable, constant or method expected
+-- line 21, col 5: variable, constant or method expected
+-- line 22, col 5: variable, field or array element expected
+11 error(s)

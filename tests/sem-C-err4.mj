@@ -1,0 +1,27 @@
+program T
+  class P { int x; }
+  int g;
+  int[] arr;
+  P p;
+  char c;
+{
+  void m() { return 1; }
+  int f() { return; }
+  int h() { return 'a'; }
+  int k() { return 1; }
+  void main()
+  {
+    if (g == c) g = 1;
+    if (arr < arr) g = 1;
+    if (p > null) g = 1;
+    if (arr == p) g = 1;
+    if (g == null) g = 1;
+    if (arr == null || p != null) g = 1;
+    while (c == 'a') c = 'b';
+    while (g < 1) break;
+    break;
+    if (g < 1) break;
+    later();
+  }
+  void later() { }
+}

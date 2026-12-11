@@ -3,6 +3,7 @@ program B
   int[] arr;
   class P { int x; int[] v; }
 {
+  void nothing() { }
   int f(int a, int b) int r; P p;
   {
     p = new P;
@@ -11,14 +12,14 @@ program B
     r = f(a, b);
     r++;
     arr[0]--;
-    g = 'x' + 1;
+    g = ord('x') + 1;
     print(r);
     print(r, 5);
     read(p.x);
     f(1, 2);
     nothing();
-    return;
+    return r;
   }
   int g2() { return 1 + g; }
-  void main() { break; }
+  void main() { while (g < 1) break; }
 }

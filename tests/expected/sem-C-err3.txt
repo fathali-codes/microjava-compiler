@@ -1,0 +1,21 @@
+-- line 12, col 13: operands of '+' and '-' must be of type int
+-- line 13, col 10: operand of unary '-' must be of type int
+-- line 14, col 13: operands of '*', '/' and '%' must be of type int
+-- line 15, col 13: incompatible types in assignment
+-- line 16, col 13: type expected
+-- line 17, col 13: class type expected
+-- line 18, col 20: array size must be of type int
+-- line 19, col 18: incompatible types in assignment
+-- line 20, col 11: a void method has no value
+-- line 21, col 9: method call expected
+-- line 22, col 15: wrong number of parameters: 1 expected, 2 given
+-- line 23, col 11: incompatible parameter type
+-- line 24, col 11: wrong number of parameters: 1 expected, 0 given
+-- line 25, col 13: incompatible parameter type
+-- line 26, col 13: incompatible parameter type
+-- line 27, col 13: incompatible parameter type
+-- line 28, col 21: wrong number of parameters: 1 expected, 2 given
+-- line 30, col 5: method expected
+-- line 32, col 8: wrong number of parameters: 0 expected, 1 given
+-- line 33, col 9: method expected
+20 error(s)

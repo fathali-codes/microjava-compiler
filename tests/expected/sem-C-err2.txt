@@ -1,0 +1,13 @@
+-- line 10, col 9: incompatible types in assignment
+-- line 11, col 9: incompatible types in assignment
+-- line 12, col 11: incompatible types in assignment
+-- line 13, col 9: incompatible types in assignment
+-- line 16, col 9: incompatible types in assignment
+-- line 17, col 9: incompatible types in assignment
+-- line 19, col 5: operand of '++' and '--' must be of type int
+-- line 20, col 5: operand of '++' and '--' must be of type int
+-- line 21, col 10: read needs a variable of type int or char
+-- line 22, col 10: read needs a variable of type int or char
+-- line 23, col 11: print needs an expression of type int or char
+-- line 24, col 11: print needs an expression of type int or char
+12 error(s)

@@ -1,0 +1,46 @@
+program Check
+  final int max = 10;
+  class P { int x; char c; int[] v; P next; }
+  int g;
+  char ch;
+  int[] arr;
+  P p, q;
+  P[] ps;
+{
+  void nothing() { }
+  int twice(int a) { return a * 2; }
+  char first(char[] s) { return s[0]; }
+  int sum(int[] a) int i, s;
+  {
+    i = 0; s = 0;
+    while (i < len(a)) { s = s + a[i]; i++; }
+    return s;
+  }
+  void main() char g; int n;
+  {
+    g = 'a';
+    n = ord(g) + max;
+    ch = chr(n);
+    arr = new int[max];
+    arr[0] = twice(3) * (-2) % 5;
+    ps = new P[3];
+    ps[0] = new P;
+    ps[0].x = 1;
+    ps[0].next = null;
+    p = ps[0];
+    q = p.next;
+    if (q == null && p != null || arr == null) nothing();
+    if (p == q) print(1);
+    p.v = arr;
+    p.c = 'z';
+    print(p.c);
+    print(sum(arr), 3);
+    read(n);
+    read(p.x);
+    read(p.c);
+    n = len(arr) + len(p.v) + len(ps);
+    while (n > 0) { n--; if (n == 3) break; }
+    twice(2);
+    return;
+  }
+}
