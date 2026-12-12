@@ -6,6 +6,7 @@
    Step C: if / while statements and conditions.
    Step D: declarations are entered into the symbol table (Tab).
    Step E: names are resolved and types are checked in statements and expressions.
+   Step F: code generation for declarations, expressions, assignments and I/O.
 ----------------------------------------------------------------------*/
 
 package MJ;
@@ -19,6 +20,11 @@ public class Parser {
 
 	private static Obj curMeth;        // method whose body is being parsed
 	private static int loopDepth;      // number of enclosing while loops
+	private static int tempBase;       // first temporary local variable of the current method
+	private static boolean usesTemps;  // does the current method need the two temporaries?
+
+	// Number of constructs whose code generation is not implemented yet (if, while, calls).
+	public static int unsupported;
 
 	// Texts used in error messages, indexed by token kind.
 	private static final String[] tokenText = {
@@ -128,6 +134,7 @@ public class Parser {
 		while (sym == Token.ident || sym == Token.void_) methodDecl();
 		check(Token.rbrace);
 		prog.locals = Tab.curScope.locals;                 // the global scope stays open
+		Code.dataSize = Tab.curScope.nVars;                // size of the global data area
 	}
 
 	// The program must contain "void main()" without parameters.
@@ -216,9 +223,28 @@ public class Parser {
 		check(Token.rpar);
 		while (sym == Token.ident) varDecl(128, "local variables");
 		meth.locals = Tab.curScope.locals;
+		meth.adr = Code.pc;                                // address of the first instruction
+		if (meth.name.equals("main")) Code.mainPc = Code.pc;
+		Code.put(Code.enter);
+		Code.put(meth.nPars);
+		int enterPos = Code.pc;                            // the number of local words is patched below
+		Code.put(0);
+		tempBase  = Tab.curScope.nVars;
+		usesTemps = false;
 		curMeth = meth;
 		block();
 		curMeth = null;
+		if (meth.type == Tab.noType) {                     // procedure: leave at the end of the body
+			Code.put(Code.exit);
+			Code.put(Code.return_);
+		} else {                                           // function: the end must not be reached
+			Code.put(Code.trap);
+			Code.put(1);
+		}
+		int words = Tab.curScope.nVars + (usesTemps ? 2 : 0);
+		if (words > 127 && Tab.curScope.nVars <= 128)      // beyond 128 the limit was reported already
+			semError("method needs more than 127 local words (limit of the VM)");
+		Code.put1(enterPos, words);
 		Tab.closeScope();
 	}
 
@@ -278,17 +304,26 @@ public class Parser {
 						if (!isVar(x) && !erroneous(x)) semError("variable, field or array element expected");
 						scan();
 						y = expr();
-						if (isVar(x) && !assignable(y.type, x.type))
+						if (isVar(x) && !assignable(y.type, x.type)) {
 							semError("incompatible types in assignment");
+						} else if (isVar(x)) {
+							Code.load(y);
+							Code.assignTo(x);
+						}
 						break;
 					case Token.lpar:
 						if (x.kind != Operand.Meth && !erroneous(x)) semError("method expected");
+						unsupported++;                 // code for calls comes in the next step
 						actPars(x);
 						break;
 					case Token.pplus:
 					case Token.mminus:
 						if (!isVar(x)) { if (!erroneous(x)) semError("variable, field or array element expected"); }
 						else if (!isInt(x.type)) semError("operand of '++' and '--' must be of type int");
+						else {
+							if (x.kind == Operand.Fld || x.kind == Operand.Elem) usesTemps = true;
+							Code.inc(x, sym == Token.pplus ? 1 : -1, tempBase);
+						}
 						scan();
 						break;
 					default: syntaxError("'=', '(', '++' or '--' expected");
@@ -296,6 +331,7 @@ public class Parser {
 				check(Token.semicolon);
 				break;
 			case Token.if_:
+				unsupported++;                         // code for if comes in a later step
 				scan();
 				check(Token.lpar);
 				condition();
@@ -307,6 +343,7 @@ public class Parser {
 				}
 				break;
 			case Token.while_:
+				unsupported++;                         // code for while comes in a later step
 				scan();
 				check(Token.lpar);
 				condition();
@@ -326,9 +363,12 @@ public class Parser {
 					x = expr();
 					if (curMeth.type == Tab.noType) semError("a void method must not return a value");
 					else if (!assignable(x.type, curMeth.type)) semError("return value does not match the method type");
+					else Code.load(x);
 				} else if (curMeth.type != Tab.noType) {
 					semError("return value expected");
 				}
+				Code.put(Code.exit);
+				Code.put(Code.return_);
 				check(Token.semicolon);
 				break;
 			case Token.read_:
@@ -337,6 +377,10 @@ public class Parser {
 				x = designator();
 				if (!isVar(x)) { if (!erroneous(x)) semError("variable, field or array element expected"); }
 				else if (!isIntOrChar(x.type)) semError("read needs a variable of type int or char");
+				else {
+					Code.put(x.type == Tab.charType ? Code.bread : Code.read);
+					Code.assignTo(x);
+				}
 				check(Token.rpar);
 				check(Token.semicolon);
 				break;
@@ -344,10 +388,18 @@ public class Parser {
 				scan();
 				check(Token.lpar);
 				x = expr();
-				if (!isIntOrChar(x.type)) semError("print needs an expression of type int or char");
+				boolean printOk = isIntOrChar(x.type);
+				if (!printOk) semError("print needs an expression of type int or char");
+				else Code.load(x);
+				int width = 0;
 				if (sym == Token.comma) {
 					scan();
 					check(Token.number);
+					width = t.numVal;
+				}
+				if (printOk) {
+					Code.load(new Operand(width));
+					Code.put(x.type == Tab.charType ? Code.bprint : Code.print);
 				}
 				check(Token.rpar);
 				check(Token.semicolon);
@@ -437,12 +489,22 @@ public class Parser {
 		Operand x = term();
 		if (neg) {
 			if (!isInt(x.type)) semError("operand of unary '-' must be of type int");
-			x = new Operand(Operand.Stack, 0, Tab.intType);
+			if (x.kind == Operand.Con) {
+				x = new Operand(-x.val);               // fold the sign into the constant
+			} else {
+				Code.load(x);
+				Code.put(Code.neg);
+				x = new Operand(Operand.Stack, 0, Tab.intType);
+			}
 		}
 		while (sym == Token.plus || sym == Token.minus) {
+			int op = (sym == Token.plus) ? Code.add : Code.sub;
 			scan();
+			Code.load(x);                              // the left operand must be on the stack first
 			Operand y = term();
+			Code.load(y);
 			if (!isInt(x.type) || !isInt(y.type)) semError("operands of '+' and '-' must be of type int");
+			Code.put(op);
 			x = new Operand(Operand.Stack, 0, Tab.intType);
 		}
 		return x;
@@ -452,9 +514,13 @@ public class Parser {
 	private static Operand term() {
 		Operand x = factor();
 		while (sym == Token.times || sym == Token.slash || sym == Token.rem) {
+			int op = (sym == Token.times) ? Code.mul : (sym == Token.slash) ? Code.div : Code.rem;
 			scan();
+			Code.load(x);
 			Operand y = factor();
+			Code.load(y);
 			if (!isInt(x.type) || !isInt(y.type)) semError("operands of '*', '/' and '%' must be of type int");
+			Code.put(op);
 			x = new Operand(Operand.Stack, 0, Tab.intType);
 		}
 		return x;
@@ -468,6 +534,7 @@ public class Parser {
 			case Token.ident:
 				x = designator();
 				if (sym == Token.lpar) {
+					unsupported++;                     // code for calls comes in the next step
 					if (x.kind != Operand.Meth) {
 						if (!erroneous(x)) semError("method expected");
 						actPars(x);
@@ -502,12 +569,17 @@ public class Parser {
 					Operand size = expr();
 					check(Token.rbrack);
 					if (!isInt(size.type)) semError("array size must be of type int");
+					Code.load(size);
+					Code.put(Code.newarray);
+					Code.put(type == Tab.charType ? 0 : 1);   // 0: byte array, 1: word array
 					x = new Operand(Operand.Stack, 0, new Struct(Struct.Arr, type));
 				} else {
 					if (type != Tab.noType && type.kind != Struct.Class) {
 						semError("class type expected");
 						type = Tab.noType;                 // avoid follow-up errors
 					}
+					Code.put(Code.new_);
+					Code.put2(type.nFields);
 					x = new Operand(Operand.Stack, 0, type);
 				}
 				break;
@@ -539,18 +611,22 @@ public class Parser {
 				scan();
 				check(Token.ident);
 				if (x.type.kind == Struct.Class) {
+					Code.load(x);                          // the address of the object
 					Obj fld = Tab.findField(t.val, x.type);
-					x = new Operand(Operand.Fld, fld.adr, fld.type);
+					x = new Operand(Operand.Fld, 0, fld.type);
+					x.adr = fld.adr;                       // the number of the field
 				} else {
 					if (x.type != Tab.noType) semError("class expected before '.'");
 					x = new Operand(Operand.Fld, 0, Tab.noType);
 				}
 			} else {
 				scan();
+				if (x.type.kind == Struct.Arr) Code.load(x);   // the address of the array
 				Operand index = expr();
 				check(Token.rbrack);
 				if (!isInt(index.type)) semError("array index must be of type int");
 				if (x.type.kind == Struct.Arr) {
+					Code.load(index);
 					x = new Operand(Operand.Elem, 0, x.type.elemType);
 				} else {
 					if (x.type != Tab.noType) semError("array expected before '['");
@@ -570,6 +646,8 @@ public class Parser {
 		la        = null;
 		curMeth   = null;
 		loopDepth = 0;
+		unsupported = 0;
+		Code.init();                     // empty code buffer
 		Tab.init();                      // universe scope with the predeclared names
 		scan();                          // load the first lookahead token
 		try {

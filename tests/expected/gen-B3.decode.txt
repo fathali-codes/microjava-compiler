@@ -1,0 +1,139 @@
+codeSize=229 dataSize=3 mainPc=0
+   0: enter 0, 4
+   3: read
+   4: store0
+   5: load0
+   6: const1
+   7: add
+   8: store0
+   9: load0
+  10: const0
+  11: print
+  12: const 10
+  17: const0
+  18: bprint
+  19: load0
+  20: putstatic 0
+  23: getstatic 0
+  26: const1
+  27: sub
+  28: putstatic 0
+  31: getstatic 0
+  34: const1
+  35: sub
+  36: putstatic 0
+  39: getstatic 0
+  42: const0
+  43: print
+  44: const 10
+  49: const0
+  50: bprint
+  51: const2
+  52: newarray 1
+  54: putstatic 1
+  57: getstatic 1
+  60: const1
+  61: const5
+  62: astore
+  63: getstatic 1
+  66: const1
+  67: store3
+  68: store2
+  69: load2
+  70: load3
+  71: load2
+  72: load3
+  73: aload
+  74: const1
+  75: add
+  76: astore
+  77: getstatic 1
+  80: const1
+  81: store3
+  82: store2
+  83: load2
+  84: load3
+  85: load2
+  86: load3
+  87: aload
+  88: const1
+  89: add
+  90: astore
+  91: getstatic 1
+  94: const1
+  95: aload
+  96: const0
+  97: print
+  98: const 10
+ 103: const0
+ 104: bprint
+ 105: new 1
+ 108: putstatic 2
+ 111: getstatic 2
+ 114: const 9
+ 119: putfield 0
+ 122: getstatic 2
+ 125: store2
+ 126: load2
+ 127: load2
+ 128: getfield 0
+ 131: const1
+ 132: sub
+ 133: putfield 0
+ 136: getstatic 2
+ 139: getfield 0
+ 142: const0
+ 143: print
+ 144: const 10
+ 149: const0
+ 150: bprint
+ 151: getstatic 1
+ 154: const0
+ 155: read
+ 156: astore
+ 157: getstatic 2
+ 160: read
+ 161: putfield 0
+ 164: getstatic 1
+ 167: const0
+ 168: aload
+ 169: const0
+ 170: print
+ 171: const 32
+ 176: const0
+ 177: bprint
+ 178: getstatic 2
+ 181: getfield 0
+ 184: const0
+ 185: print
+ 186: const 10
+ 191: const0
+ 192: bprint
+ 193: bread
+ 194: store1
+ 195: load1
+ 196: const0
+ 197: bprint
+ 198: const 10
+ 203: const0
+ 204: bprint
+ 205: load0
+ 206: const1
+ 207: sub
+ 208: store0
+ 209: load0
+ 210: const1
+ 211: sub
+ 212: store0
+ 213: load0
+ 214: const1
+ 215: sub
+ 216: store0
+ 217: load0
+ 218: const0
+ 219: print
+ 220: const 10
+ 225: const0
+ 226: bprint
+ 227: exit
+ 228: return

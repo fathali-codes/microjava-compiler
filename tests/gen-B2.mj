@@ -1,0 +1,22 @@
+program B2
+  class P { int x, y; char c; }
+  int[] a;
+  char[] s;
+  P p;
+{
+  void main() int i;
+  {
+    a = new int[5];
+    a[0] = 10; a[1] = a[0] * 2; a[4] = a[1] + 5;
+    print(a[0]); print(' '); print(a[1]); print(' '); print(a[4]); print(' '); print(a[2]); print('\n');
+    s = new char[3];
+    s[0] = 'o'; s[1] = 'k'; s[2] = '!';
+    print(s[0]); print(s[1]); print(s[2]); print('\n');
+    p = new P;
+    p.x = 3; p.y = p.x * 4; p.c = 'z';
+    print(p.x); print(' '); print(p.y); print(' '); print(p.c); print('\n');
+    i = 2; a[i] = i; a[i + 1] = a[i] + 100;
+    print(a[2]); print(' '); print(a[3]); print('\n');
+    p = null;
+  }
+}

@@ -1,0 +1,226 @@
+codeSize=447 dataSize=2 mainPc=0
+   0: enter 0, 3
+   3: new 3
+   6: putstatic 0
+   9: getstatic 0
+  12: new 2
+  15: putfield 0
+  18: getstatic 0
+  21: new 2
+  24: putfield 1
+  27: getstatic 0
+  30: getfield 0
+  33: const1
+  34: putfield 0
+  37: getstatic 0
+  40: getfield 0
+  43: const2
+  44: putfield 1
+  47: getstatic 0
+  50: getfield 1
+  53: getstatic 0
+  56: getfield 0
+  59: getfield 0
+  62: const 10
+  67: add
+  68: putfield 0
+  71: getstatic 0
+  74: getfield 1
+  77: getstatic 0
+  80: getfield 0
+  83: getfield 1
+  86: const 10
+  91: mul
+  92: putfield 1
+  95: getstatic 0
+  98: const3
+  99: newarray 1
+ 101: putfield 2
+ 104: getstatic 0
+ 107: getfield 2
+ 110: const2
+ 111: getstatic 0
+ 114: getfield 1
+ 117: getfield 0
+ 120: getstatic 0
+ 123: getfield 1
+ 126: getfield 1
+ 129: add
+ 130: astore
+ 131: const2
+ 132: newarray 1
+ 134: putstatic 1
+ 137: getstatic 1
+ 140: const0
+ 141: getstatic 0
+ 144: getfield 1
+ 147: astore
+ 148: getstatic 1
+ 151: const1
+ 152: new 2
+ 155: astore
+ 156: getstatic 1
+ 159: const1
+ 160: aload
+ 161: getstatic 1
+ 164: const0
+ 165: aload
+ 166: getfield 1
+ 169: const1
+ 170: add
+ 171: putfield 0
+ 174: getstatic 1
+ 177: const1
+ 178: aload
+ 179: store1
+ 180: load1
+ 181: load1
+ 182: getfield 1
+ 185: const1
+ 186: sub
+ 187: putfield 1
+ 190: getstatic 1
+ 193: const0
+ 194: aload
+ 195: store1
+ 196: load1
+ 197: load1
+ 198: getfield 0
+ 201: const1
+ 202: add
+ 203: putfield 0
+ 206: getstatic 0
+ 209: getfield 2
+ 212: const2
+ 213: store2
+ 214: store1
+ 215: load1
+ 216: load2
+ 217: load1
+ 218: load2
+ 219: aload
+ 220: const1
+ 221: add
+ 222: astore
+ 223: getstatic 0
+ 226: getfield 2
+ 229: const2
+ 230: store2
+ 231: store1
+ 232: load1
+ 233: load2
+ 234: load1
+ 235: load2
+ 236: aload
+ 237: const1
+ 238: add
+ 239: astore
+ 240: getstatic 0
+ 243: getfield 1
+ 246: getfield 0
+ 249: const0
+ 250: print
+ 251: const 32
+ 256: const0
+ 257: bprint
+ 258: getstatic 0
+ 261: getfield 1
+ 264: getfield 1
+ 267: const0
+ 268: print
+ 269: const 32
+ 274: const0
+ 275: bprint
+ 276: getstatic 0
+ 279: getfield 2
+ 282: const2
+ 283: aload
+ 284: const0
+ 285: print
+ 286: const 10
+ 291: const0
+ 292: bprint
+ 293: getstatic 1
+ 296: const1
+ 297: aload
+ 298: getfield 0
+ 301: const0
+ 302: print
+ 303: const 32
+ 308: const0
+ 309: bprint
+ 310: getstatic 1
+ 313: const1
+ 314: aload
+ 315: getfield 1
+ 318: const0
+ 319: print
+ 320: const 10
+ 325: const0
+ 326: bprint
+ 327: const1
+ 328: store0
+ 329: getstatic 1
+ 332: load0
+ 333: const1
+ 334: sub
+ 335: aload
+ 336: const5
+ 337: putfield 1
+ 340: getstatic 0
+ 343: getfield 1
+ 346: getfield 1
+ 349: const0
+ 350: print
+ 351: const 10
+ 356: const0
+ 357: bprint
+ 358: getstatic 1
+ 361: load0
+ 362: aload
+ 363: getstatic 1
+ 366: load0
+ 367: const1
+ 368: sub
+ 369: aload
+ 370: getfield 1
+ 373: getstatic 0
+ 376: getfield 0
+ 379: getfield 1
+ 382: add
+ 383: putfield 1
+ 386: getstatic 1
+ 389: const1
+ 390: aload
+ 391: getfield 1
+ 394: const0
+ 395: print
+ 396: const 10
+ 401: const0
+ 402: bprint
+ 403: getstatic 0
+ 406: getfield 2
+ 409: getstatic 0
+ 412: getfield 0
+ 415: getfield 0
+ 418: store2
+ 419: store1
+ 420: load1
+ 421: load2
+ 422: load1
+ 423: load2
+ 424: aload
+ 425: const1
+ 426: add
+ 427: astore
+ 428: getstatic 0
+ 431: getfield 2
+ 434: const1
+ 435: aload
+ 436: const0
+ 437: print
+ 438: const 10
+ 443: const0
+ 444: bprint
+ 445: exit
+ 446: return

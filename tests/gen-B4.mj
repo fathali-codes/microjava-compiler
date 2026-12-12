@@ -1,0 +1,19 @@
+program B4
+  final int big = 100000;
+  final char nl = '\n';
+  int g;
+{
+  void main() int x, y, z;
+  {
+    x = -1; y = -5; z = big;
+    print(x); print(nl); print(y); print(nl); print(z); print(nl);
+    g = x * y + z / 3 - 7 % 4;
+    print(g, 8); print(nl);
+    x = 0 - 12; y = x / 5; z = x % 5;
+    print(y); print(' '); print(z); print(nl);
+    x = (1 + 2) * (3 + 4) - (-2);
+    print(x); print(nl);
+    x = -(3 + 4) * 2;
+    print(x); print(nl);
+  }
+}

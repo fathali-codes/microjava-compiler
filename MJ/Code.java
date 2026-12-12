@@ -2,6 +2,7 @@
    ==============================
    The code buffer and the object file.
    Step A: instruction codes, emitting bytes, patching, writing the object file.
+   Step B: loading operands, assignments, increments.
 ----------------------------------------------------------------------*/
 
 package MJ;
@@ -57,6 +58,11 @@ public class Code {
 		put2(x);
 	}
 
+	// Patches 1 byte at position pos.
+	public static void put1(int pos, int x) {
+		buf[pos] = (byte) x;
+	}
+
 	// Patches 2 bytes at position pos (used to fill in jump addresses later).
 	public static void put2(int pos, int x) {
 		buf[pos]     = (byte) (x >> 8);
@@ -66,6 +72,109 @@ public class Code {
 	// Reads the 2 bytes at position pos.
 	public static int get2(int pos) {
 		return (buf[pos] << 8) + (buf[pos + 1] & 0xff);
+	}
+
+
+	// ---------- loading and storing operands ----------
+
+	// Loads the value described by x onto the expression stack; x becomes a Stack operand.
+	public static void load(Operand x) {
+		switch (x.kind) {
+			case Operand.Con:
+				if (0 <= x.val && x.val <= 5) put(const0 + x.val);
+				else if (x.val == -1) put(const_m1);
+				else { put(const_); put4(x.val); }
+				break;
+			case Operand.Static:
+				put(getstatic);
+				put2(x.adr);
+				break;
+			case Operand.Local:
+				loadLocal(x.adr);
+				break;
+			case Operand.Fld:                         // the address of the object is already on the stack
+				put(getfield);
+				put2(x.adr);
+				break;
+			case Operand.Elem:                        // address and index are already on the stack
+				if (x.type == Tab.charType) put(baload);
+				else put(aload);
+				break;
+			default:                                  // Stack: already loaded; Meth and Cond: not loadable here
+				break;
+		}
+		x.kind = Operand.Stack;
+	}
+
+	// Loads local variable number adr.
+	private static void loadLocal(int adr) {
+		if (0 <= adr && adr <= 3) put(load0 + adr);
+		else { put(load); put(adr); }
+	}
+
+	// Stores the top of the expression stack into local variable number adr.
+	private static void storeLocal(int adr) {
+		if (0 <= adr && adr <= 3) put(store0 + adr);
+		else { put(store); put(adr); }
+	}
+
+	// Stores the top of the expression stack into the variable, field or array element x.
+	// For fields and elements the address (and index) were loaded by the designator before.
+	public static void assignTo(Operand x) {
+		switch (x.kind) {
+			case Operand.Local:
+				storeLocal(x.adr);
+				break;
+			case Operand.Static:
+				put(putstatic);
+				put2(x.adr);
+				break;
+			case Operand.Fld:
+				put(putfield);
+				put2(x.adr);
+				break;
+			case Operand.Elem:
+				if (x.type == Tab.charType) put(bastore);
+				else put(astore);
+				break;
+			default:                                  // not assignable; the parser has reported an error
+				break;
+		}
+	}
+
+	// x = x + val for val = +1 or -1.
+	// The VM has no dup instruction, so for fields and array elements the address
+	// (and index), which are already on the stack, are kept in the temporaries tmp and tmp + 1.
+	public static void inc(Operand x, int val, int tmp) {
+		switch (x.kind) {
+			case Operand.Local:
+			case Operand.Static:
+				Operand y = new Operand(x.kind, 0, x.type);
+				y.adr = x.adr;
+				load(y);
+				break;
+			case Operand.Fld:
+				storeLocal(tmp);                      // the object address
+				loadLocal(tmp);
+				loadLocal(tmp);
+				put(getfield);
+				put2(x.adr);
+				break;
+			case Operand.Elem:
+				storeLocal(tmp + 1);                  // the index
+				storeLocal(tmp);                      // the array address
+				loadLocal(tmp);
+				loadLocal(tmp + 1);
+				loadLocal(tmp);
+				loadLocal(tmp + 1);
+				put(aload);
+				break;
+			default:
+				return;
+		}
+		put(const1);
+		put(val > 0 ? add : sub);
+		assignTo(x);
 	}
 
 	// Returns a copy of the generated code.

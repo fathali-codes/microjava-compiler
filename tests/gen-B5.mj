@@ -1,0 +1,28 @@
+program B5
+  class Pt { int x, y; }
+  class Box { Pt lo, hi; int[] data; }
+  Box b;
+  Pt[] pts;
+{
+  void main() int i;
+  {
+    b = new Box; b.lo = new Pt; b.hi = new Pt;
+    b.lo.x = 1; b.lo.y = 2; b.hi.x = b.lo.x + 10; b.hi.y = b.lo.y * 10;
+    b.data = new int[3];
+    b.data[2] = b.hi.x + b.hi.y;
+    pts = new Pt[2];
+    pts[0] = b.hi; pts[1] = new Pt;
+    pts[1].x = pts[0].y + 1;
+    pts[1].y--;
+    pts[0].x++;
+    b.data[2]++; b.data[2]++;
+    print(b.hi.x); print(' '); print(b.hi.y); print(' '); print(b.data[2]); print('\n');
+    print(pts[1].x); print(' '); print(pts[1].y); print('\n');
+    i = 1;
+    pts[i - 1].y = 5;
+    print(b.hi.y); print('\n');
+    pts[i].y = pts[i - 1].y + b.lo.y;
+    print(pts[1].y); print('\n');
+    b.data[b.lo.x]++; print(b.data[1]); print('\n');
+  }
+}
