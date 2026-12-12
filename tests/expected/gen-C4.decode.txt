@@ -1,0 +1,14 @@
+codeSize=20 dataSize=0 mainPc=9
+   0: enter 1, 1
+   3: load0
+   4: const1
+   5: add
+   6: store0
+   7: trap 1
+   9: enter 0, 0
+  12: const1
+  13: call 0
+  16: const0
+  17: print
+  18: exit
+  19: return

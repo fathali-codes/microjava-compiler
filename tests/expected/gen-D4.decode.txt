@@ -1,0 +1,158 @@
+codeSize=271 dataSize=0 mainPc=115
+   0: enter 1, 1
+   3: load0
+   4: const1
+   5: jgt 11
+   8: const1
+   9: exit
+  10: return
+  11: load0
+  12: load0
+  13: const1
+  14: sub
+  15: call 0
+  18: mul
+  19: exit
+  20: return
+  21: trap 1
+  23: enter 1, 1
+  26: load0
+  27: const2
+  28: jge 34
+  31: load0
+  32: exit
+  33: return
+  34: load0
+  35: const1
+  36: sub
+  37: call 23
+  40: load0
+  41: const2
+  42: sub
+  43: call 23
+  46: add
+  47: exit
+  48: return
+  49: trap 1
+  51: enter 2, 2
+  54: load1
+  55: const0
+  56: jne 62
+  59: load0
+  60: exit
+  61: return
+  62: load1
+  63: load0
+  64: load1
+  65: rem
+  66: call 51
+  69: exit
+  70: return
+  71: trap 1
+  73: enter 1, 2
+  76: load0
+  77: const2
+  78: jge 84
+  81: const0
+  82: exit
+  83: return
+  84: const2
+  85: store1
+  86: load1
+  87: load1
+  88: mul
+  89: load0
+  90: jgt 110
+  93: load0
+  94: load1
+  95: rem
+  96: const0
+  97: jne 103
+ 100: const0
+ 101: exit
+ 102: return
+ 103: load1
+ 104: const1
+ 105: add
+ 106: store1
+ 107: jmp 86
+ 110: const1
+ 111: exit
+ 112: return
+ 113: trap 1
+ 115: enter 0, 1
+ 118: const5
+ 119: call 0
+ 122: const0
+ 123: print
+ 124: const 32
+ 129: const0
+ 130: bprint
+ 131: const 10
+ 136: call 0
+ 139: const0
+ 140: print
+ 141: const 10
+ 146: const0
+ 147: bprint
+ 148: const0
+ 149: store0
+ 150: load0
+ 151: const 10
+ 156: jgt 179
+ 159: load0
+ 160: call 23
+ 163: const0
+ 164: print
+ 165: const 32
+ 170: const0
+ 171: bprint
+ 172: load0
+ 173: const1
+ 174: add
+ 175: store0
+ 176: jmp 150
+ 179: const 10
+ 184: const0
+ 185: bprint
+ 186: const 48
+ 191: const 18
+ 196: call 51
+ 199: const0
+ 200: print
+ 201: const 32
+ 206: const0
+ 207: bprint
+ 208: const 17
+ 213: const5
+ 214: call 51
+ 217: const0
+ 218: print
+ 219: const 10
+ 224: const0
+ 225: bprint
+ 226: const1
+ 227: store0
+ 228: load0
+ 229: const 30
+ 234: jgt 262
+ 237: load0
+ 238: call 73
+ 241: const1
+ 242: jne 255
+ 245: load0
+ 246: const0
+ 247: print
+ 248: const 32
+ 253: const0
+ 254: bprint
+ 255: load0
+ 256: const1
+ 257: add
+ 258: store0
+ 259: jmp 228
+ 262: const 10
+ 267: const0
+ 268: bprint
+ 269: exit
+ 270: return

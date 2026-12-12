@@ -1,0 +1,19 @@
+program B1
+  int g;
+  char c;
+  final int k = 7;
+{
+  void main() int x, y;
+  {
+    x = 3 + 4 * 5;
+    y = (x - 3) / 2 % 7;
+    g = -x + k;
+    c = 'A';
+    print(x); print('\n');
+    print(y, 4); print('\n');
+    print(g, 6); print('\n');
+    print(c); print('\n');
+    print(k * 2, 3); print('\n');
+    return;
+  }
+}

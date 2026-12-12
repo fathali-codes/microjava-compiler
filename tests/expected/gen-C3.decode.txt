@@ -1,0 +1,74 @@
+codeSize=137 dataSize=0 mainPc=74
+   0: enter 6, 8
+   3: load0
+   4: load1
+   5: const 10
+  10: mul
+  11: add
+  12: load2
+  13: const 100
+  18: mul
+  19: add
+  20: store 6
+  22: load3
+  23: load 4
+  25: const 10
+  30: mul
+  31: add
+  32: load 5
+  34: const 100
+  39: mul
+  40: add
+  41: store 7
+  43: load 6
+  45: const 1000
+  50: mul
+  51: load 7
+  53: add
+  54: exit
+  55: return
+  56: trap 1
+  58: enter 2, 2
+  61: load1
+  62: const 10
+  67: mul
+  68: load0
+  69: add
+  70: exit
+  71: return
+  72: trap 1
+  74: enter 0, 0
+  77: const1
+  78: const2
+  79: const3
+  80: const4
+  81: const5
+  82: const 6
+  87: call 0
+  90: const0
+  91: print
+  92: const 10
+  97: const0
+  98: bprint
+  99: const1
+ 100: const2
+ 101: call 58
+ 104: const0
+ 105: print
+ 106: const 10
+ 111: const0
+ 112: bprint
+ 113: const1
+ 114: const2
+ 115: call 58
+ 118: const3
+ 119: const4
+ 120: call 58
+ 123: call 58
+ 126: const0
+ 127: print
+ 128: const 10
+ 133: const0
+ 134: bprint
+ 135: exit
+ 136: return

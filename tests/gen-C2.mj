@@ -1,0 +1,34 @@
+program C2
+  class P { int x; char c; }
+  int[] data;
+  char[] word;
+{
+  void fill(int[] a, int v) { a[0] = v; a[1] = v + 1; a[2] = v + 2; }
+  int sum3(int[] a) { return a[0] + a[1] + a[2]; }
+  void setp(P p, int x, char c) { p.x = x; p.c = c; }
+  void bump(int[] a, P p) { a[0]++; a[1]--; p.x++; }
+  char second(char[] s) { return s[1]; }
+  int count(int[] a) { return len(a); }
+  void main() P q; int n;
+  {
+    data = new int[3];
+    fill(data, 7);
+    print(sum3(data)); print('\n');
+    q = new P;
+    setp(q, 33, 'k');
+    bump(data, q);
+    print(q.x); print(' '); print(q.c); print('\n');
+    print(data[0]); print(' '); print(data[1]); print('\n');
+    word = new char[4];
+    word[0] = 'a'; word[1] = 'b';
+    print(second(word)); print('\n');
+    print(len(word)); print(' '); print(count(data)); print(' '); print(len(data) + len(word)); print('\n');
+    n = ord('a');
+    print(n); print(' ');
+    print(chr(n + 2)); print(' ');
+    print(ord(chr(66)) + 1); print('\n');
+    print(ord(second(word)) - ord('a')); print('\n');
+    ord('x');
+    len(data);
+  }
+}

@@ -1,0 +1,39 @@
+codeSize=60 dataSize=1 mainPc=0
+   0: enter 0, 1
+   3: const3
+   4: const4
+   5: const5
+   6: mul
+   7: add
+   8: store0
+   9: load0
+  10: const4
+  11: print
+  12: const 10
+  17: const1
+  18: bprint
+  19: const 1000
+  24: const2
+  25: sub
+  26: putstatic 0
+  29: getstatic 0
+  32: const0
+  33: print
+  34: const 10
+  39: const1
+  40: bprint
+  41: const0
+  42: store0
+  43: load0
+  44: const3
+  45: jge 58
+  48: load0
+  49: const0
+  50: print
+  51: load0
+  52: const1
+  53: add
+  54: store0
+  55: jmp 43
+  58: exit
+  59: return

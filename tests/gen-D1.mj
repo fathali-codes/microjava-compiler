@@ -1,0 +1,42 @@
+program D1
+  class P { int x; }
+  int[] a;
+  P p, q;
+{
+  void check(int v)
+  {
+    if (v < 0) print('n');
+    else if (v == 0) print('z');
+    else if (v < 10) print('s');
+    else print('b');
+    print(' ');
+  }
+  void main() int i, j;
+  {
+    check(-5); check(0); check(7); check(10); check(99);
+    print('\n');
+    i = 5;
+    if (i == 5) print('1'); else print('0');
+    if (i != 5) print('1'); else print('0');
+    if (i < 6) print('1'); else print('0');
+    if (i <= 5) print('1'); else print('0');
+    if (i > 4) print('1'); else print('0');
+    if (i >= 6) print('1'); else print('0');
+    print('\n');
+    if (a == null) print('1'); else print('0');
+    a = new int[1];
+    if (a != null) print('1'); else print('0');
+    p = new P; q = p;
+    if (p == q) print('1'); else print('0');
+    q = new P;
+    if (p == q) print('1'); else print('0');
+    if (p != q) print('1'); else print('0');
+    print('\n');
+    i = 1; j = 0;
+    if (i == 1) if (j == 1) print('A'); else print('B');
+    i = 0;
+    if (i == 1) if (j == 1) print('A'); else print('B');
+    if (i == 0) ; else print('X');
+    print('.'); print('\n');
+  }
+}

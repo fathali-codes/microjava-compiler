@@ -1,0 +1,161 @@
+codeSize=306 dataSize=3 mainPc=0
+   0: enter 0, 1
+   3: const5
+   4: newarray 1
+   6: putstatic 0
+   9: getstatic 0
+  12: const0
+  13: const 10
+  18: astore
+  19: getstatic 0
+  22: const1
+  23: getstatic 0
+  26: const0
+  27: aload
+  28: const2
+  29: mul
+  30: astore
+  31: getstatic 0
+  34: const4
+  35: getstatic 0
+  38: const1
+  39: aload
+  40: const5
+  41: add
+  42: astore
+  43: getstatic 0
+  46: const0
+  47: aload
+  48: const0
+  49: print
+  50: const 32
+  55: const0
+  56: bprint
+  57: getstatic 0
+  60: const1
+  61: aload
+  62: const0
+  63: print
+  64: const 32
+  69: const0
+  70: bprint
+  71: getstatic 0
+  74: const4
+  75: aload
+  76: const0
+  77: print
+  78: const 32
+  83: const0
+  84: bprint
+  85: getstatic 0
+  88: const2
+  89: aload
+  90: const0
+  91: print
+  92: const 10
+  97: const0
+  98: bprint
+  99: const3
+ 100: newarray 0
+ 102: putstatic 1
+ 105: getstatic 1
+ 108: const0
+ 109: const 111
+ 114: bastore
+ 115: getstatic 1
+ 118: const1
+ 119: const 107
+ 124: bastore
+ 125: getstatic 1
+ 128: const2
+ 129: const 33
+ 134: bastore
+ 135: getstatic 1
+ 138: const0
+ 139: baload
+ 140: const0
+ 141: bprint
+ 142: getstatic 1
+ 145: const1
+ 146: baload
+ 147: const0
+ 148: bprint
+ 149: getstatic 1
+ 152: const2
+ 153: baload
+ 154: const0
+ 155: bprint
+ 156: const 10
+ 161: const0
+ 162: bprint
+ 163: new 3
+ 166: putstatic 2
+ 169: getstatic 2
+ 172: const3
+ 173: putfield 0
+ 176: getstatic 2
+ 179: getstatic 2
+ 182: getfield 0
+ 185: const4
+ 186: mul
+ 187: putfield 1
+ 190: getstatic 2
+ 193: const 122
+ 198: putfield 2
+ 201: getstatic 2
+ 204: getfield 0
+ 207: const0
+ 208: print
+ 209: const 32
+ 214: const0
+ 215: bprint
+ 216: getstatic 2
+ 219: getfield 1
+ 222: const0
+ 223: print
+ 224: const 32
+ 229: const0
+ 230: bprint
+ 231: getstatic 2
+ 234: getfield 2
+ 237: const0
+ 238: bprint
+ 239: const 10
+ 244: const0
+ 245: bprint
+ 246: const2
+ 247: store0
+ 248: getstatic 0
+ 251: load0
+ 252: load0
+ 253: astore
+ 254: getstatic 0
+ 257: load0
+ 258: const1
+ 259: add
+ 260: getstatic 0
+ 263: load0
+ 264: aload
+ 265: const 100
+ 270: add
+ 271: astore
+ 272: getstatic 0
+ 275: const2
+ 276: aload
+ 277: const0
+ 278: print
+ 279: const 32
+ 284: const0
+ 285: bprint
+ 286: getstatic 0
+ 289: const3
+ 290: aload
+ 291: const0
+ 292: print
+ 293: const 10
+ 298: const0
+ 299: bprint
+ 300: const0
+ 301: putstatic 2
+ 304: exit
+ 305: return

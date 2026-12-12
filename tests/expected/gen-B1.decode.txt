@@ -1,0 +1,59 @@
+codeSize=108 dataSize=2 mainPc=0
+   0: enter 0, 2
+   3: const3
+   4: const4
+   5: const5
+   6: mul
+   7: add
+   8: store0
+   9: load0
+  10: const3
+  11: sub
+  12: const2
+  13: div
+  14: const 7
+  19: rem
+  20: store1
+  21: load0
+  22: neg
+  23: const 7
+  28: add
+  29: putstatic 0
+  32: const 65
+  37: putstatic 1
+  40: load0
+  41: const0
+  42: print
+  43: const 10
+  48: const0
+  49: bprint
+  50: load1
+  51: const4
+  52: print
+  53: const 10
+  58: const0
+  59: bprint
+  60: getstatic 0
+  63: const 6
+  68: print
+  69: const 10
+  74: const0
+  75: bprint
+  76: getstatic 1
+  79: const0
+  80: bprint
+  81: const 10
+  86: const0
+  87: bprint
+  88: const 7
+  93: const2
+  94: mul
+  95: const3
+  96: print
+  97: const 10
+ 102: const0
+ 103: bprint
+ 104: exit
+ 105: return
+ 106: exit
+ 107: return

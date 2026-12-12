@@ -1,0 +1,19 @@
+program B3
+  class P { int n; }
+  int g;
+  int[] a;
+  P p;
+{
+  void main() int x; char ch;
+  {
+    read(x);
+    x++; print(x); print('\n');
+    g = x; g--; g--; print(g); print('\n');
+    a = new int[2]; a[1] = 5; a[1]++; a[1]++; print(a[1]); print('\n');
+    p = new P; p.n = 9; p.n--; print(p.n); print('\n');
+    read(a[0]); read(p.n);
+    print(a[0]); print(' '); print(p.n); print('\n');
+    read(ch); print(ch); print('\n');
+    x--; x--; x--; print(x); print('\n');
+  }
+}

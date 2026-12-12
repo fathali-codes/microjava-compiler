@@ -1,0 +1,227 @@
+codeSize=393 dataSize=2 mainPc=114
+   0: enter 2, 2
+   3: load0
+   4: const0
+   5: load1
+   6: astore
+   7: load0
+   8: const1
+   9: load1
+  10: const1
+  11: add
+  12: astore
+  13: load0
+  14: const2
+  15: load1
+  16: const2
+  17: add
+  18: astore
+  19: exit
+  20: return
+  21: enter 1, 1
+  24: load0
+  25: const0
+  26: aload
+  27: load0
+  28: const1
+  29: aload
+  30: add
+  31: load0
+  32: const2
+  33: aload
+  34: add
+  35: exit
+  36: return
+  37: trap 1
+  39: enter 3, 3
+  42: load0
+  43: load1
+  44: putfield 0
+  47: load0
+  48: load2
+  49: putfield 1
+  52: exit
+  53: return
+  54: enter 2, 4
+  57: load0
+  58: const0
+  59: store3
+  60: store2
+  61: load2
+  62: load3
+  63: load2
+  64: load3
+  65: aload
+  66: const1
+  67: add
+  68: astore
+  69: load0
+  70: const1
+  71: store3
+  72: store2
+  73: load2
+  74: load3
+  75: load2
+  76: load3
+  77: aload
+  78: const1
+  79: sub
+  80: astore
+  81: load1
+  82: store2
+  83: load2
+  84: load2
+  85: getfield 0
+  88: const1
+  89: add
+  90: putfield 0
+  93: exit
+  94: return
+  95: enter 1, 1
+  98: load0
+  99: const1
+ 100: baload
+ 101: exit
+ 102: return
+ 103: trap 1
+ 105: enter 1, 1
+ 108: load0
+ 109: arraylength
+ 110: exit
+ 111: return
+ 112: trap 1
+ 114: enter 0, 2
+ 117: const3
+ 118: newarray 1
+ 120: putstatic 0
+ 123: getstatic 0
+ 126: const 7
+ 131: call 0
+ 134: getstatic 0
+ 137: call 21
+ 140: const0
+ 141: print
+ 142: const 10
+ 147: const0
+ 148: bprint
+ 149: new 2
+ 152: store0
+ 153: load0
+ 154: const 33
+ 159: const 107
+ 164: call 39
+ 167: getstatic 0
+ 170: load0
+ 171: call 54
+ 174: load0
+ 175: getfield 0
+ 178: const0
+ 179: print
+ 180: const 32
+ 185: const0
+ 186: bprint
+ 187: load0
+ 188: getfield 1
+ 191: const0
+ 192: bprint
+ 193: const 10
+ 198: const0
+ 199: bprint
+ 200: getstatic 0
+ 203: const0
+ 204: aload
+ 205: const0
+ 206: print
+ 207: const 32
+ 212: const0
+ 213: bprint
+ 214: getstatic 0
+ 217: const1
+ 218: aload
+ 219: const0
+ 220: print
+ 221: const 10
+ 226: const0
+ 227: bprint
+ 228: const4
+ 229: newarray 0
+ 231: putstatic 1
+ 234: getstatic 1
+ 237: const0
+ 238: const 97
+ 243: bastore
+ 244: getstatic 1
+ 247: const1
+ 248: const 98
+ 253: bastore
+ 254: getstatic 1
+ 257: call 95
+ 260: const0
+ 261: bprint
+ 262: const 10
+ 267: const0
+ 268: bprint
+ 269: getstatic 1
+ 272: arraylength
+ 273: const0
+ 274: print
+ 275: const 32
+ 280: const0
+ 281: bprint
+ 282: getstatic 0
+ 285: call 105
+ 288: const0
+ 289: print
+ 290: const 32
+ 295: const0
+ 296: bprint
+ 297: getstatic 0
+ 300: arraylength
+ 301: getstatic 1
+ 304: arraylength
+ 305: add
+ 306: const0
+ 307: print
+ 308: const 10
+ 313: const0
+ 314: bprint
+ 315: const 97
+ 320: store1
+ 321: load1
+ 322: const0
+ 323: print
+ 324: const 32
+ 329: const0
+ 330: bprint
+ 331: load1
+ 332: const2
+ 333: add
+ 334: const0
+ 335: bprint
+ 336: const 32
+ 341: const0
+ 342: bprint
+ 343: const 66
+ 348: const1
+ 349: add
+ 350: const0
+ 351: print
+ 352: const 10
+ 357: const0
+ 358: bprint
+ 359: getstatic 1
+ 362: call 95
+ 365: const 97
+ 370: sub
+ 371: const0
+ 372: print
+ 373: const 10
+ 378: const0
+ 379: bprint
+ 380: const 120
+ 385: pop
+ 386: getstatic 0
+ 389: arraylength
+ 390: pop
+ 391: exit
+ 392: return
