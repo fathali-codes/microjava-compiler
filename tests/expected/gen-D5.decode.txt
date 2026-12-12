@@ -1,0 +1,99 @@
+codeSize=188 dataSize=1 mainPc=0
+   0: enter 0, 2
+   3: new 2
+   6: putstatic 0
+   9: getstatic 0
+  12: const 10
+  17: newarray 1
+  19: putfield 0
+  22: getstatic 0
+  25: const 10
+  30: newarray 1
+  32: putfield 1
+  35: const0
+  36: store1
+  37: load1
+  38: const 10
+  43: jge 71
+  46: getstatic 0
+  49: getfield 0
+  52: load1
+  53: const0
+  54: astore
+  55: getstatic 0
+  58: getfield 1
+  61: load1
+  62: const0
+  63: astore
+  64: load1
+  65: const1
+  66: add
+  67: store1
+  68: jmp 37
+  71: read
+  72: store0
+  73: load0
+  74: const0
+  75: jeq 134
+  78: load0
+  79: const0
+  80: jlt 104
+  83: getstatic 0
+  86: getfield 0
+  89: load0
+  90: getstatic 0
+  93: getfield 0
+  96: load0
+  97: aload
+  98: const1
+  99: add
+ 100: astore
+ 101: jmp 129
+ 104: load0
+ 105: const0
+ 106: jge 129
+ 109: getstatic 0
+ 112: getfield 1
+ 115: load0
+ 116: neg
+ 117: getstatic 0
+ 120: getfield 1
+ 123: load0
+ 124: neg
+ 125: aload
+ 126: const1
+ 127: add
+ 128: astore
+ 129: read
+ 130: store0
+ 131: jmp 73
+ 134: const0
+ 135: store1
+ 136: load1
+ 137: const 10
+ 142: jge 186
+ 145: getstatic 0
+ 148: getfield 0
+ 151: load1
+ 152: aload
+ 153: const0
+ 154: print
+ 155: const 32
+ 160: const0
+ 161: bprint
+ 162: getstatic 0
+ 165: getfield 1
+ 168: load1
+ 169: aload
+ 170: const0
+ 171: print
+ 172: const 10
+ 177: const0
+ 178: bprint
+ 179: load1
+ 180: const1
+ 181: add
+ 182: store1
+ 183: jmp 136
+ 186: exit
+ 187: return

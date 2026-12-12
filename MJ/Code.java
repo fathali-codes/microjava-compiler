@@ -3,6 +3,7 @@
    The code buffer and the object file.
    Step A: instruction codes, emitting bytes, patching, writing the object file.
    Step B: loading operands, assignments, increments.
+   Step D: jumps.
 ----------------------------------------------------------------------*/
 
 package MJ;
@@ -175,6 +176,18 @@ public class Code {
 		put(const1);
 		put(val > 0 ? add : sub);
 		assignTo(x);
+	}
+
+	// Emits an unconditional jump to label l.
+	public static void jump(Label l) {
+		put(jmp);
+		l.putAdr();
+	}
+
+	// Emits a conditional jump (jeq .. jge) to label l: it jumps if (second from top) op (top).
+	public static void jump(int op, Label l) {
+		put(op);
+		l.putAdr();
 	}
 
 	// Returns a copy of the generated code.

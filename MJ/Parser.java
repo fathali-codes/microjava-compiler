@@ -8,6 +8,7 @@
    Step E: names are resolved and types are checked in statements and expressions.
    Step F: code generation for declarations, expressions, assignments and I/O.
    Step G: method calls, parameters, return values and the standard methods.
+   Step H: jumps: if, while, break and conditions with && and || (short-circuit).
 ----------------------------------------------------------------------*/
 
 package MJ;
@@ -24,8 +25,7 @@ public class Parser {
 	private static int tempBase;       // first temporary local variable of the current method
 	private static boolean usesTemps;  // does the current method need the two temporaries?
 
-	// Number of constructs whose code generation is not implemented yet (if, while).
-	public static int unsupported;
+	private static Label breakLabel;   // exit of the innermost loop (target of break)
 
 	// Texts used in error messages, indexed by token kind.
 	private static final String[] tokenText = {
@@ -348,31 +348,47 @@ public class Parser {
 				}
 				check(Token.semicolon);
 				break;
-			case Token.if_:
-				unsupported++;                         // code for if comes in a later step
+			case Token.if_: {
 				scan();
 				check(Token.lpar);
-				condition();
+				Label elseLabel = new Label();             // where to go if the condition is false
+				condition(elseLabel);
 				check(Token.rpar);
 				statement();
-				if (sym == Token.else_) {          // "else" belongs to the nearest "if"
+				if (sym == Token.else_) {                  // "else" belongs to the nearest "if"
 					scan();
+					Label end = new Label();
+					Code.jump(end);                        // the then part skips the else part
+					elseLabel.here();
 					statement();
+					end.here();
+				} else {
+					elseLabel.here();
 				}
 				break;
-			case Token.while_:
-				unsupported++;                         // code for while comes in a later step
+			}
+			case Token.while_: {
 				scan();
 				check(Token.lpar);
-				condition();
+				Label top = new Label();
+				top.here();                                // the condition is tested again from here
+				Label exit = new Label();
+				condition(exit);
 				check(Token.rpar);
+				Label outer = breakLabel;
+				breakLabel = exit;
 				loopDepth++;
 				statement();
 				loopDepth--;
+				breakLabel = outer;
+				Code.jump(top);
+				exit.here();
 				break;
+			}
 			case Token.break_:
 				scan();
 				if (loopDepth == 0) semError("break outside of a loop");
+				else Code.jump(breakLabel);
 				check(Token.semicolon);
 				break;
 			case Token.return_:
@@ -429,32 +445,56 @@ public class Parser {
 	}
 
 	// Condition = CondTerm {"||" CondTerm}.
-	private static void condition() {
-		condTerm();
+	// The code continues after the condition if it is true and jumps to fail if it is false.
+	private static void condition(Label fail) {
+		Label ok = new Label();                            // the whole condition is true
+		Label next = new Label();                          // the current term is false
+		condTerm(next);
 		while (sym == Token.or) {
 			scan();
-			condTerm();
+			Code.jump(ok);                                 // a true term makes the condition true
+			next.here();                                   // otherwise try the next term
+			next = new Label();
+			condTerm(next);
 		}
+		fail.merge(next);                                  // the last term false: the condition is false
+		ok.here();
 	}
 
 	// CondTerm = CondFactor {"&&" CondFactor}.
-	private static void condTerm() {
-		condFactor();
+	// The code continues if all factors are true and jumps to fail as soon as one is false.
+	private static void condTerm(Label fail) {
+		condFactor(fail);
 		while (sym == Token.and) {
 			scan();
-			condFactor();
+			condFactor(fail);
 		}
 	}
 
 	// CondFactor = Expr RelOp Expr.
-	private static void condFactor() {
+	private static void condFactor(Label fail) {
 		Operand x = expr();
+		Code.load(x);
 		int op = relop();
 		Operand y = expr();
+		Code.load(y);
 		if (!compatible(x.type, y.type))
 			semError("incompatible types in comparison");
 		else if ((x.type.isRefType() || y.type.isRefType()) && op != Token.eql && op != Token.neq)
 			semError("classes and arrays can only be compared with == and !=");
+		Code.jump(Code.jeq + Code.inverse[compareCode(op)], fail);   // jump if the comparison is false
+	}
+
+	// Maps a relational operator token to the compare operator of the code generator.
+	private static int compareCode(int token) {
+		switch (token) {
+			case Token.eql: return Code.eq;
+			case Token.neq: return Code.ne;
+			case Token.lss: return Code.lt;
+			case Token.leq: return Code.le;
+			case Token.gtr: return Code.gt;
+			default:        return Code.ge;
+		}
 	}
 
 	// RelOp = "==" | "!=" | ">" | ">=" | "<" | "<=".   Returns the operator.
@@ -665,7 +705,7 @@ public class Parser {
 		la        = null;
 		curMeth   = null;
 		loopDepth = 0;
-		unsupported = 0;
+		breakLabel = null;
 		Code.init();                     // empty code buffer
 		Tab.init();                      // universe scope with the predeclared names
 		scan();                          // load the first lookahead token

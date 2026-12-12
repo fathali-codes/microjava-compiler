@@ -29,10 +29,6 @@ public class Compiler {
 			System.exit(1);
 		}
 		Parser.parse();
-		if (Parser.errors == 0 && Parser.unsupported > 0) {
-			System.out.println("-- code generation for if and while is not implemented yet");
-			Parser.errors++;
-		}
 		if (Parser.errors == 0 && Code.pc > 32767) {
 			System.out.println("-- program too large (more than 32767 bytes of code)");
 			Parser.errors++;

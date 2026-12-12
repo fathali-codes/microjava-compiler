@@ -1,0 +1,200 @@
+codeSize=330 dataSize=1 mainPc=0
+   0: enter 0, 4
+   3: const1
+   4: store0
+   5: const0
+   6: store2
+   7: load0
+   8: const 10
+  13: jgt 27
+  16: load2
+  17: load0
+  18: add
+  19: store2
+  20: load0
+  21: const1
+  22: add
+  23: store0
+  24: jmp 7
+  27: load2
+  28: const0
+  29: print
+  30: const 10
+  35: const0
+  36: bprint
+  37: const 6
+  42: store3
+  43: load3
+  44: newarray 1
+  46: putstatic 0
+  49: const0
+  50: store0
+  51: load0
+  52: load3
+  53: jge 71
+  56: getstatic 0
+  59: load0
+  60: load0
+  61: load0
+  62: mul
+  63: astore
+  64: load0
+  65: const1
+  66: add
+  67: store0
+  68: jmp 51
+  71: const0
+  72: store0
+  73: load0
+  74: load3
+  75: jge 99
+  78: getstatic 0
+  81: load0
+  82: aload
+  83: const0
+  84: print
+  85: const 32
+  90: const0
+  91: bprint
+  92: load0
+  93: const1
+  94: add
+  95: store0
+  96: jmp 73
+  99: const 10
+ 104: const0
+ 105: bprint
+ 106: const1
+ 107: store0
+ 108: load0
+ 109: const3
+ 110: jgt 146
+ 113: const1
+ 114: store1
+ 115: load1
+ 116: const3
+ 117: jgt 132
+ 120: load0
+ 121: load1
+ 122: mul
+ 123: const3
+ 124: print
+ 125: load1
+ 126: const1
+ 127: add
+ 128: store1
+ 129: jmp 115
+ 132: const 10
+ 137: const0
+ 138: bprint
+ 139: load0
+ 140: const1
+ 141: add
+ 142: store0
+ 143: jmp 108
+ 146: const1
+ 147: store0
+ 148: load0
+ 149: const 100
+ 154: jge 178
+ 157: load0
+ 158: load0
+ 159: mul
+ 160: const 50
+ 165: jle 171
+ 168: jmp 178
+ 171: load0
+ 172: const1
+ 173: add
+ 174: store0
+ 175: jmp 148
+ 178: load0
+ 179: const0
+ 180: print
+ 181: const 10
+ 186: const0
+ 187: bprint
+ 188: const0
+ 189: store0
+ 190: const0
+ 191: store2
+ 192: load0
+ 193: const3
+ 194: jge 234
+ 197: const0
+ 198: store1
+ 199: load1
+ 200: const 10
+ 205: jge 227
+ 208: load1
+ 209: const2
+ 210: jne 216
+ 213: jmp 227
+ 216: load2
+ 217: const1
+ 218: add
+ 219: store2
+ 220: load1
+ 221: const1
+ 222: add
+ 223: store1
+ 224: jmp 199
+ 227: load0
+ 228: const1
+ 229: add
+ 230: store0
+ 231: jmp 192
+ 234: load2
+ 235: const0
+ 236: print
+ 237: const 10
+ 242: const0
+ 243: bprint
+ 244: const0
+ 245: store0
+ 246: const 10
+ 251: store1
+ 252: load0
+ 253: const5
+ 254: jge 277
+ 257: load1
+ 258: const 7
+ 263: jle 277
+ 266: load0
+ 267: const1
+ 268: add
+ 269: store0
+ 270: load1
+ 271: const1
+ 272: sub
+ 273: store1
+ 274: jmp 252
+ 277: load0
+ 278: const0
+ 279: print
+ 280: const 32
+ 285: const0
+ 286: bprint
+ 287: load1
+ 288: const0
+ 289: print
+ 290: const 10
+ 295: const0
+ 296: bprint
+ 297: const5
+ 298: store0
+ 299: load0
+ 300: const0
+ 301: jge 314
+ 304: const 88
+ 309: const0
+ 310: bprint
+ 311: jmp 299
+ 314: const 46
+ 319: const0
+ 320: bprint
+ 321: const 10
+ 326: const0
+ 327: bprint
+ 328: exit
+ 329: return

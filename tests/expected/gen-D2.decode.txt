@@ -1,0 +1,244 @@
+codeSize=538 dataSize=0 mainPc=15
+   0: enter 1, 1
+   3: const 116
+   8: const0
+   9: bprint
+  10: load0
+  11: exit
+  12: return
+  13: trap 1
+  15: enter 0, 0
+  18: const1
+  19: call 0
+  22: const1
+  23: jne 44
+  26: const2
+  27: call 0
+  30: const2
+  31: jne 44
+  34: const 89
+  39: const0
+  40: bprint
+  41: jmp 51
+  44: const 78
+  49: const0
+  50: bprint
+  51: const 10
+  56: const0
+  57: bprint
+  58: const1
+  59: call 0
+  62: const2
+  63: jne 84
+  66: const2
+  67: call 0
+  70: const2
+  71: jne 84
+  74: const 89
+  79: const0
+  80: bprint
+  81: jmp 91
+  84: const 78
+  89: const0
+  90: bprint
+  91: const 10
+  96: const0
+  97: bprint
+  98: const1
+  99: call 0
+ 102: const1
+ 103: jne 109
+ 106: jmp 117
+ 109: const2
+ 110: call 0
+ 113: const2
+ 114: jne 127
+ 117: const 89
+ 122: const0
+ 123: bprint
+ 124: jmp 134
+ 127: const 78
+ 132: const0
+ 133: bprint
+ 134: const 10
+ 139: const0
+ 140: bprint
+ 141: const1
+ 142: call 0
+ 145: const2
+ 146: jne 152
+ 149: jmp 160
+ 152: const2
+ 153: call 0
+ 156: const2
+ 157: jne 170
+ 160: const 89
+ 165: const0
+ 166: bprint
+ 167: jmp 177
+ 170: const 78
+ 175: const0
+ 176: bprint
+ 177: const 10
+ 182: const0
+ 183: bprint
+ 184: const1
+ 185: call 0
+ 188: const2
+ 189: jne 195
+ 192: jmp 203
+ 195: const2
+ 196: call 0
+ 199: const3
+ 200: jne 213
+ 203: const 89
+ 208: const0
+ 209: bprint
+ 210: jmp 220
+ 213: const 78
+ 218: const0
+ 219: bprint
+ 220: const 10
+ 225: const0
+ 226: bprint
+ 227: const1
+ 228: call 0
+ 231: const1
+ 232: jne 246
+ 235: const2
+ 236: call 0
+ 239: const2
+ 240: jne 246
+ 243: jmp 254
+ 246: const3
+ 247: call 0
+ 250: const3
+ 251: jne 264
+ 254: const 89
+ 259: const0
+ 260: bprint
+ 261: jmp 271
+ 264: const 78
+ 269: const0
+ 270: bprint
+ 271: const 10
+ 276: const0
+ 277: bprint
+ 278: const1
+ 279: call 0
+ 282: const2
+ 283: jne 297
+ 286: const2
+ 287: call 0
+ 290: const2
+ 291: jne 297
+ 294: jmp 305
+ 297: const3
+ 298: call 0
+ 301: const3
+ 302: jne 315
+ 305: const 89
+ 310: const0
+ 311: bprint
+ 312: jmp 322
+ 315: const 78
+ 320: const0
+ 321: bprint
+ 322: const 10
+ 327: const0
+ 328: bprint
+ 329: const1
+ 330: call 0
+ 333: const1
+ 334: jne 348
+ 337: const2
+ 338: call 0
+ 341: const3
+ 342: jne 348
+ 345: jmp 356
+ 348: const3
+ 349: call 0
+ 352: const4
+ 353: jne 366
+ 356: const 89
+ 361: const0
+ 362: bprint
+ 363: jmp 373
+ 366: const 78
+ 371: const0
+ 372: bprint
+ 373: const 10
+ 378: const0
+ 379: bprint
+ 380: const1
+ 381: call 0
+ 384: const2
+ 385: jne 391
+ 388: jmp 407
+ 391: const2
+ 392: call 0
+ 395: const2
+ 396: jne 417
+ 399: const3
+ 400: call 0
+ 403: const3
+ 404: jne 417
+ 407: const 89
+ 412: const0
+ 413: bprint
+ 414: jmp 424
+ 417: const 78
+ 422: const0
+ 423: bprint
+ 424: const 10
+ 429: const0
+ 430: bprint
+ 431: const1
+ 432: call 0
+ 435: const2
+ 436: jne 442
+ 439: jmp 458
+ 442: const2
+ 443: call 0
+ 446: const3
+ 447: jne 468
+ 450: const3
+ 451: call 0
+ 454: const3
+ 455: jne 468
+ 458: const 89
+ 463: const0
+ 464: bprint
+ 465: jmp 475
+ 468: const 78
+ 473: const0
+ 474: bprint
+ 475: const 10
+ 480: const0
+ 481: bprint
+ 482: const1
+ 483: call 0
+ 486: const2
+ 487: jne 493
+ 490: jmp 512
+ 493: const2
+ 494: call 0
+ 497: const3
+ 498: jne 504
+ 501: jmp 512
+ 504: const3
+ 505: call 0
+ 508: const3
+ 509: jne 522
+ 512: const 89
+ 517: const0
+ 518: bprint
+ 519: jmp 529
+ 522: const 78
+ 527: const0
+ 528: bprint
+ 529: const 10
+ 534: const0
+ 535: bprint
+ 536: exit
+ 537: return
