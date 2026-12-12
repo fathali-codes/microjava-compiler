@@ -1,0 +1,22 @@
+program C1
+  int total;
+{
+  int twice(int a) { return a * 2; }
+  int sub3(int a, int b, int c) { return a - b - c; }
+  int mix(int x, int y) int t; { t = twice(x) + sub3(y, 1, 2); return t; }
+  void bump(int d) { total = total + d; }
+  void show(int v) { print(v); print('\n'); }
+  void main() int i;
+  {
+    total = 100;
+    show(twice(21));
+    show(sub3(10, 3, 2));
+    show(mix(5, 20));
+    bump(5); bump(twice(3)); show(total);
+    show(twice(twice(twice(1))));
+    show(sub3(twice(10), twice(3), 1) * 2 - mix(1, 5));
+    twice(3);
+    i = mix(0, 0);
+    show(i);
+  }
+}

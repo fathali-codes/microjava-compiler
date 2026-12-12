@@ -30,7 +30,7 @@ public class Compiler {
 		}
 		Parser.parse();
 		if (Parser.errors == 0 && Parser.unsupported > 0) {
-			System.out.println("-- code generation for if, while and method calls is not implemented yet");
+			System.out.println("-- code generation for if and while is not implemented yet");
 			Parser.errors++;
 		}
 		if (Parser.errors == 0 && Code.pc > 32767) {

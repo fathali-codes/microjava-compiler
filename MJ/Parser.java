@@ -7,6 +7,7 @@
    Step D: declarations are entered into the symbol table (Tab).
    Step E: names are resolved and types are checked in statements and expressions.
    Step F: code generation for declarations, expressions, assignments and I/O.
+   Step G: method calls, parameters, return values and the standard methods.
 ----------------------------------------------------------------------*/
 
 package MJ;
@@ -23,7 +24,7 @@ public class Parser {
 	private static int tempBase;       // first temporary local variable of the current method
 	private static boolean usesTemps;  // does the current method need the two temporaries?
 
-	// Number of constructs whose code generation is not implemented yet (if, while, calls).
+	// Number of constructs whose code generation is not implemented yet (if, while).
 	public static int unsupported;
 
 	// Texts used in error messages, indexed by token kind.
@@ -112,6 +113,21 @@ public class Parser {
 
 	private static boolean compatible(Struct a, Struct b) {
 		return a == Tab.noType || b == Tab.noType || a.compatibleWith(b);
+	}
+
+	// Generates the instruction for a call of method m (the arguments are already on the stack).
+	// ord and chr need no code (a char is an int on the stack); len needs arraylength.
+	private static void emitCall(Operand m) {
+		if (m.kind != Operand.Meth) return;
+		Obj o = m.obj;
+		if (o == Tab.ordObj || o == Tab.chrObj) {
+			// nothing to do
+		} else if (o == Tab.lenObj) {
+			Code.put(Code.arraylength);
+		} else {
+			Code.put(Code.call);
+			Code.put2(o.adr);
+		}
 	}
 
 	// ---------- grammar rules ----------
@@ -313,8 +329,10 @@ public class Parser {
 						break;
 					case Token.lpar:
 						if (x.kind != Operand.Meth && !erroneous(x)) semError("method expected");
-						unsupported++;                 // code for calls comes in the next step
 						actPars(x);
+						emitCall(x);
+						if (x.kind == Operand.Meth && x.obj.type != Tab.noType)
+							Code.put(Code.pop);                // the result is not used
 						break;
 					case Token.pplus:
 					case Token.mminus:
@@ -467,6 +485,7 @@ public class Parser {
 			do {
 				if (n > 0) scan();                     // the ","
 				Operand ap = expr();
+				Code.load(ap);                         // arguments are pushed from left to right
 				n++;
 				if (known && n <= m.obj.nPars) {
 					if (!assignable(ap.type, formal.type)) semError("incompatible parameter type");
@@ -534,13 +553,13 @@ public class Parser {
 			case Token.ident:
 				x = designator();
 				if (sym == Token.lpar) {
-					unsupported++;                     // code for calls comes in the next step
 					if (x.kind != Operand.Meth) {
 						if (!erroneous(x)) semError("method expected");
 						actPars(x);
 						x = new Operand(Operand.Stack, 0, Tab.noType);
 					} else {
 						actPars(x);
+						emitCall(x);                       // the result stays on the expression stack
 						if (x.type == Tab.noType) semError("a void method has no value");
 						x = new Operand(Operand.Stack, 0, x.type);
 					}

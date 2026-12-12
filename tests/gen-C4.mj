@@ -1,0 +1,5 @@
+program C4
+{
+  int bad(int a) { a = a + 1; }
+  void main() { print(bad(1)); }
+}

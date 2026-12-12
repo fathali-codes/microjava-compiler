@@ -1,0 +1,16 @@
+program C3
+{
+  int f(int a, int b, int c, int d, int e, int g) int h, i;
+  {
+    h = a + b * 10 + c * 100;
+    i = d + e * 10 + g * 100;
+    return h * 1000 + i;
+  }
+  int swap2(int x, int y) { return y * 10 + x; }
+  void main()
+  {
+    print(f(1, 2, 3, 4, 5, 6)); print('\n');
+    print(swap2(1, 2)); print('\n');
+    print(swap2(swap2(1, 2), swap2(3, 4))); print('\n');
+  }
+}
