@@ -13,7 +13,7 @@
 | ۱ | اسکنر (Scanner, Token) | ✅ انجام شد |
 | ۲ | پارسر (بررسی ساختار) | ✅ انجام شد |
 | ۳ | جدول نمادها و چک‌های معنایی | ✅ انجام شد |
-| ۴ | تولید کد | ⬜ |
+| ۴ | تولید کد | ✅ انجام شد |
 | ۵ | اتصال به VM و تست‌های بزرگ‌تر | ⬜ |
 | ۶ | تست نهایی و مستندات نهایی | ⬜ |
 
@@ -58,3 +58,12 @@ java MJ.Run tests/sample.obj
     bash tests/run-semantic-tests.sh    تحلیل معنایی (تعریف‌ها و نوع‌ها)
 
 هر اسکریپت خروجی را با فایل‌های `tests/expected/` مقایسه می‌کند؛ با `--update` مرجع دوباره ساخته می‌شود (فقط پس از چک دستی).
+
+## کامپایل و اجرای یک برنامه
+
+    javac MJ/*.java
+    java MJ.Compiler tests/sample.mj           ساخت فایل tests/sample.obj
+    java MJ.Compiler tests/sample.mj -decode   چاپ دستورهای تولیدشده
+    java MJ.Run tests/sample.obj               اجرا روی ماشین مجازی
+
+دو مجموعه‌ی تست دیگر: `bash tests/run-code-tests.sh` (بافر کد) و `bash tests/run-gen-tests.sh` (تولید کد، ۱۴ برنامه).
