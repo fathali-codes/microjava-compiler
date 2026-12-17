@@ -75,4 +75,4 @@ java MJ.Compiler tests/sample.mj && echo "2 -3 2 0" | java MJ.Run tests/sample.o
 
 مبنای زبان و معماری، ضمیمه‌های A و B کتاب [Compiler Construction: Fundamentals and Applications](https://ssw.jku.at/CompilerBook/) نوشتهٔ H. Mössenböck است. منبع ماشین مجازی، فایل‌های مرجع و تغییرات آن‌ها در [THIRD_PARTY.md](THIRD_PARTY.md) ثبت شده‌اند.
 
-از Claude برای توضیح مفاهیم، بررسی ایده‌ها و پیشنهاد کد بازیابی خطا و از Codex برای بازبینی و اصلاح کد، اجرای آزمون‌ها و آماده‌سازی مستندات استفاده شده است.
+از Claude برای توضیح مفاهیم، بررسی ایده‌ها و پیشنهاد کد بازیابی خطا و از GPT برای بازبینی و اصلاح کد، اجرای آزمون‌ها و آماده‌سازی مستندات استفاده شده است.
