@@ -1,0 +1,5 @@
+program Check {
+  void main() {
+    print(len(null));
+  }
+}

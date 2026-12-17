@@ -43,10 +43,10 @@ public class Struct {
 	}
 
 	// True if a value of this type may be assigned to a variable of type dest.
-	// The last case lets any array be passed to len(), whose parameter is an array of noType.
+	// The built-in len requires an array expression, even though null can be assigned to arrays.
 	public boolean assignableTo(Struct dest) {
+		if (dest.kind == Arr && dest.elemType == Tab.noType) return kind == Arr;
 		return this.equals(dest)
-		    || (this == Tab.nullType && dest.isRefType())
-		    || (this.kind == Arr && dest.kind == Arr && dest.elemType == Tab.noType);
+		    || (this == Tab.nullType && dest.isRefType());
 	}
 }

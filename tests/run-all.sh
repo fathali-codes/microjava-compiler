@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.." || exit 1
 javac -Xlint:-removal MJ/*.java || exit 1
 status=0
-for suite in scanner parser tab semantic code gen; do
+for suite in scanner parser tab semantic code gen limits; do
     if output=$(bash "tests/run-$suite-tests.sh" 2>&1); then
         printf "%-10s %s\n" "$suite" "$(tail -1 <<< "$output")"
     else
