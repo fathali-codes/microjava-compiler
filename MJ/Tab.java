@@ -7,6 +7,8 @@
 package MJ;
 
 public class Tab {
+	private static final java.util.HashSet<String> reported = new java.util.HashSet<>();   // undeclared names already reported
+
 	public static Scope curScope;     // current scope
 	public static int   curLevel;     // nesting level of the current scope
 
@@ -15,6 +17,7 @@ public class Tab {
 
 	// Creates the universe scope with all predeclared names.
 	public static void init() {
+		reported.clear();
 		curScope = null;
 		curLevel = -2;                        // the first openScope() makes it -1
 		noType   = new Struct(Struct.None);
@@ -50,6 +53,11 @@ public class Tab {
 		closeScope();
 	}
 
+	// Called at the start of every method: an undeclared name is reported once per method.
+	public static void newMethod() {
+		reported.clear();
+	}
+
 	// Opens a new scope nested in the current one.
 	public static void openScope() {
 		Scope s = new Scope();
@@ -67,6 +75,7 @@ public class Tab {
 	// Enters a new object into the current scope; reports an error if the name is taken.
 	public static Obj insert(int kind, String name, Struct type) {
 		Obj obj = new Obj(kind, name, type);
+		if (name.equals("?")) return obj;                  // placeholder for a missing name: not entered
 		if (kind == Obj.Var) {
 			obj.adr   = curScope.nVars;
 			obj.level = curLevel;
@@ -82,17 +91,26 @@ public class Tab {
 		return obj;
 	}
 
-	// Looks a name up in the current scope and all outer scopes (innermost first).
-	public static Obj find(String name) {
+	// Looks a name up like find, but returns null (and reports nothing) if there is no such name.
+	public static Obj lookup(String name) {
 		for (Scope s = curScope; s != null; s = s.outer)
 			for (Obj p = s.locals; p != null; p = p.next)
 				if (p.name.equals(name)) return p;
-		Parser.semError(name + " not found");
+		return null;
+	}
+
+	// Looks a name up in the current scope and all outer scopes (innermost first).
+	public static Obj find(String name) {
+		Obj found = lookup(name);
+		if (found != null) return found;
+		if (name.equals("?")) return noObj;                // placeholder for a missing name: no message
+		if (reported.add(name)) Parser.semError(name + " not found");   // once per method, to avoid follow-up errors
 		return noObj;
 	}
 
 	// Looks a field up in a class type.
 	public static Obj findField(String name, Struct type) {
+		if (name.equals("?")) return noObj;                // placeholder for a missing name: no message
 		for (Obj p = type.fields; p != null; p = p.next)
 			if (p.name.equals(name)) return p;
 		Parser.semError(name + " is not a field");

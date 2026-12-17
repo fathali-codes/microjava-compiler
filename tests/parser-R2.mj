@@ -1,0 +1,13 @@
+program T
+  int a;
+  # int b;
+{
+  void main()
+  {
+    a = 1;
+    5;
+    if (a < ) a = 2;
+    while (a > 0 a--;
+    return;
+  }
+}

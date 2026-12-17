@@ -1,0 +1,7 @@
+program T
+{
+  void f() { }
+  ; ;
+  void main() { f(); }
+}
+extra

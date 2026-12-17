@@ -75,9 +75,13 @@ public class Scanner {
 		return c >= '0' && c <= '9';
 	}
 
+	public static boolean collect;                                                  // true: keep the messages instead of printing them
+	public static final java.util.ArrayList<Object[]> collected = new java.util.ArrayList<>();   // {line, col, text}
+
 	// Reports a lexical error at the position of token t.
 	private static void error(Token t, String msg) {
-		System.out.println("-- line " + t.line + ", col " + t.col + ": " + msg);
+		if (collect) collected.add(new Object[] {t.line, t.col, msg});
+		else System.out.println("-- line " + t.line + ", col " + t.col + ": " + msg);
 		errors++;
 	}
 
@@ -182,6 +186,7 @@ public class Scanner {
 				case '}': nextCh(); set(t, Token.rbrace,    "}"); break;
 				case '*': nextCh(); set(t, Token.times,     "*"); break;
 				case '%': nextCh(); set(t, Token.rem,       "%"); break;
+
 
 				// --- tokens with one or two characters: look at the next character
 				case '+':

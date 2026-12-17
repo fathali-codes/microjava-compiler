@@ -1,0 +1,5 @@
+program T
+  int c;
+{
+  void main() { print(c; ) print('\n'); }
+}

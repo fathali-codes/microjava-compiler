@@ -1,0 +1,5 @@
+-- line 3, col 3: declaration or '{' expected
+-- line 8, col 5: invalid start of statement
+-- line 9, col 13: invalid start of expression
+-- line 10, col 18: ')' expected
+4 error(s)
