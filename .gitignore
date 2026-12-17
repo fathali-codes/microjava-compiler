@@ -12,3 +12,9 @@ bin/
 # OS
 Thumbs.db
 .DS_Store
+
+# Local Word drafts and Office temporary files
+*.docx
+*.doc
+~$*
+~WRL*.tmp
