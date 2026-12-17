@@ -1,0 +1,171 @@
+codeSize=292 dataSize=1 mainPc=123
+   0: enter 1, 4
+   3: const1
+   4: store1
+   5: load1
+   6: load0
+   7: arraylength
+   8: jge 57
+  11: load0
+  12: load1
+  13: aload
+  14: store3
+  15: load1
+  16: store2
+  17: load2
+  18: const0
+  19: jle 46
+  22: load0
+  23: load2
+  24: const1
+  25: sub
+  26: aload
+  27: load3
+  28: jle 46
+  31: load0
+  32: load2
+  33: load0
+  34: load2
+  35: const1
+  36: sub
+  37: aload
+  38: astore
+  39: load2
+  40: const1
+  41: sub
+  42: store2
+  43: jmp 17
+  46: load0
+  47: load2
+  48: load3
+  49: astore
+  50: load1
+  51: const1
+  52: add
+  53: store1
+  54: jmp 5
+  57: exit
+  58: return
+  59: enter 4, 5
+  62: load1
+  63: load2
+  64: jle 70
+  67: const_m1
+  68: exit
+  69: return
+  70: load1
+  71: load2
+  72: add
+  73: const2
+  74: div
+  75: store 4
+  77: load0
+  78: load 4
+  80: aload
+  81: load3
+  82: jne 89
+  85: load 4
+  87: exit
+  88: return
+  89: load3
+  90: load0
+  91: load 4
+  93: aload
+  94: jge 109
+  97: load0
+  98: load1
+  99: load 4
+ 101: const1
+ 102: sub
+ 103: load3
+ 104: call 59
+ 107: exit
+ 108: return
+ 109: load0
+ 110: load 4
+ 112: const1
+ 113: add
+ 114: load2
+ 115: load3
+ 116: call 59
+ 119: exit
+ 120: return
+ 121: trap 1
+ 123: enter 0, 1
+ 126: new 1
+ 129: putstatic 0
+ 132: getstatic 0
+ 135: const 7
+ 140: newarray 1
+ 142: putfield 0
+ 145: const0
+ 146: store0
+ 147: load0
+ 148: getstatic 0
+ 151: getfield 0
+ 154: arraylength
+ 155: jge 174
+ 158: getstatic 0
+ 161: getfield 0
+ 164: load0
+ 165: read
+ 166: astore
+ 167: load0
+ 168: const1
+ 169: add
+ 170: store0
+ 171: jmp 147
+ 174: getstatic 0
+ 177: getfield 0
+ 180: call 0
+ 183: const0
+ 184: store0
+ 185: load0
+ 186: getstatic 0
+ 189: getfield 0
+ 192: arraylength
+ 193: jge 225
+ 196: load0
+ 197: const0
+ 198: jle 208
+ 201: const 32
+ 206: const0
+ 207: bprint
+ 208: getstatic 0
+ 211: getfield 0
+ 214: load0
+ 215: aload
+ 216: const0
+ 217: print
+ 218: load0
+ 219: const1
+ 220: add
+ 221: store0
+ 222: jmp 185
+ 225: const 10
+ 230: const0
+ 231: bprint
+ 232: getstatic 0
+ 235: getfield 0
+ 238: const0
+ 239: const 6
+ 244: const 7
+ 249: call 59
+ 252: const0
+ 253: print
+ 254: const 32
+ 259: const0
+ 260: bprint
+ 261: getstatic 0
+ 264: getfield 0
+ 267: const0
+ 268: const 6
+ 273: const 8
+ 278: call 59
+ 281: const0
+ 282: print
+ 283: const 10
+ 288: const0
+ 289: bprint
+ 290: exit
+ 291: return

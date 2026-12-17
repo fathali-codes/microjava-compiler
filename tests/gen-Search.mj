@@ -1,0 +1,51 @@
+program Search
+  class Data { int[] values; }
+  Data data;
+{
+  void sort(int[] a) int i, j, key;
+  {
+    i = 1;
+    while (i < len(a)) {
+      key = a[i];
+      j = i;
+      while (j > 0 && a[j-1] > key) {
+        a[j] = a[j-1];
+        j--;
+      }
+      a[j] = key;
+      i++;
+    }
+  }
+
+  int find(int[] a, int lo, int hi, int key) int mid;
+  {
+    if (lo > hi) return -1;
+    mid = (lo + hi) / 2;
+    if (a[mid] == key) return mid;
+    if (key < a[mid]) return find(a, lo, mid-1, key);
+    return find(a, mid+1, hi, key);
+  }
+
+  void main() int i;
+  {
+    data = new Data;
+    data.values = new int[7];
+    i = 0;
+    while (i < len(data.values)) {
+      read(data.values[i]);
+      i++;
+    }
+    sort(data.values);
+    i = 0;
+    while (i < len(data.values)) {
+      if (i > 0) print(' ');
+      print(data.values[i]);
+      i++;
+    }
+    print('\n');
+    print(find(data.values, 0, 6, 7));
+    print(' ');
+    print(find(data.values, 0, 6, 8));
+    print('\n');
+  }
+}
