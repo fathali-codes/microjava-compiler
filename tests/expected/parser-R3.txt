@@ -1,0 +1,4 @@
+-- line 2, col 19: ';' expected
+-- line 8, col 3: '}' expected
+-- line 10, col 7: ')' expected
+3 error(s)

@@ -1,0 +1,12 @@
+program T
+  class P { int x int y; }
+{
+  void f()
+  {
+    print(1);
+
+  void main()
+  {
+    f(;
+  }
+}

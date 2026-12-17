@@ -1,0 +1,5 @@
+program T
+{
+  void main() x, y;
+  { x = 1; }
+}

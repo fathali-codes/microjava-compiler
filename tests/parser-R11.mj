@@ -1,0 +1,6 @@
+program T
+{
+  int g(int a) { return a; }
+  int f(int a, int b) { return a + b; }
+  void main() { print(f(g(1, 2)); }
+}

@@ -1,0 +1,12 @@
+program T
+  int a
+  int b;
+  final int c = ;
+{
+  void main()
+  {
+    a = ;
+    b = 1
+    a = 2;
+  }
+}

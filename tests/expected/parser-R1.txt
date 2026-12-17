@@ -1,0 +1,5 @@
+-- line 3, col 3: ';' expected
+-- line 4, col 17: number or character constant expected
+-- line 8, col 9: invalid start of expression
+-- line 10, col 5: ';' expected
+4 error(s)
