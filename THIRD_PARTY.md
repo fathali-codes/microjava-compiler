@@ -2,7 +2,7 @@
 
 | فایل | منبع | تاریخ دریافت | تغییر داده‌ام؟ | توضیح |
 |---|---|---|---|---|
-| `MJ/Run.java` | https://ssw.jku.at/Misc/CC/code/Run.java | 2026-11-01 | خیر | ماشین مجازی MicroJava برای اجرای فایل `.obj` |
+| `MJ/Run.java` | https://ssw.jku.at/Misc/CC/code/Run.java | 2026-11-01 | بله | خواندن اندازهٔ فریم و اندیس محلی بدون علامت، افزایش ظرفیت پشتهٔ عبارت و به‌روزرسانی تبدیل عدد به رشته |
 | `tests/sample.mj` | https://ssw.jku.at/Misc/CC/code/sample.mj | 2026-11-01 | خیر | برنامه‌ی نمونه برای تست |
 | MJ/Token.java | https://ssw.jku.at/CompilerBuch/code/Token.java | 2026-12-09 | بله | کلاس داده‌ی توکن؛ ثابت‌های نوع توکن را از ضمیمه‌ی B اضافه کردم |
 

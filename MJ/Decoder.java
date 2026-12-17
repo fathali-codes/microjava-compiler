@@ -20,7 +20,7 @@ public class Decoder {
 	private static byte[] code;
 	private static int    cur;
 
-	private static int next()  { return code[cur++]; }
+	private static int next()  { return code[cur++] & 0xff; }
 	private static int next2() { return (short) ((next() << 8) + (next() & 0xff)); }
 	private static int next4() { return (next2() << 16) + (next2() & 0xffff); }
 

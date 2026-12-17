@@ -303,8 +303,7 @@ public class Parser {
 			Code.put(1);
 		}
 		int words = Tab.curScope.nVars + (usesTemps ? 2 : 0);
-		if (words > 127 && Tab.curScope.nVars <= 128)      // beyond 128 the limit was reported already
-			semError("method needs more than 127 local words (limit of the VM)");
+		// The VM reads this byte unsigned: 128 user variables plus up to two temporaries.
 		Code.put1(enterPos, words);
 		Tab.closeScope();
 	}
